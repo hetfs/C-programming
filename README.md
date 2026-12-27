@@ -1,105 +1,77 @@
-[![C Programming Journey](/Images/CProgrammingJourney.png)](courseMenu.md)
+# Cross-platform C programming
 
- # C programming: From foundations to expertise
+A project-based path for learning portable C17 on Linux, macOS and Windows.
 
-Develop expertise in C programming with this structured learning path. Whether starting with the basics or advancing to system-level development, this guide serves as a **comprehensive reference** for:
+## Toolchain
 
-- **Step-by-step skill development** from fundamental concepts to advanced techniques
-- **Hands-on learning** through real-world projects
-- **Industry-relevant challenges** to reinforce practical knowledge
-- **Collaborative learning** to enhance problem-solving skills
+| Tool                | Purpose         |
+| ------------------- | --------------- |
+| Clang               | C17 compiler    |
+| CMake 3.21 or later | Build           |
+| CTest               | Tests           |
+| Ninja               | Build execution |
 
----
+| Platform | Clang distribution                                                             |
+| -------- | ------------------------------------------------------------------------------ |
+| Linux    | Distribution packages, plus C development headers                              |
+| macOS    | Apple Clang from Xcode Command Line Tools                                      |
+| Windows  | [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (no Visual Studio needed) |
 
-## **Learning path overview**
+## Build and test
 
-### **Beginner level: Core fundamentals**
+Available once the CMake files are added. Run from the project root:
 
-1. **C programming essentials**
-   
-   - Language overview and development environment setup
-   - Data types, variables, and control structures
-   - Functions, recursion, and memory fundamentals
+    cmake -B build -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_BUILD_TYPE=Debug
+    cmake --build build
+    ctest --test-dir build --output-on-failure
 
-2. **Core development skills**
-   
-   - Arrays, pointers, and memory allocation
-   - Strings and file handling
-   - Debugging and error handling
+## Modules
 
----
+| #  | Level        | Module                                        | Status      |
+| -- | ------------ | --------------------------------------------- | ----------- |
+| 01 | Beginner     | C fundamentals and program structure          | In progress |
+| 02 | Beginner     | Arrays, pointers, strings, file I/O, debugging | Planned     |
+| 03 | Intermediate | Preprocessor, structs, unions, modularity     | Planned     |
+| 04 | Intermediate | Data structures, algorithms, optimization     | Planned     |
+| 05 | Advanced     | Processes, threads, IPC, networking           | Planned     |
+| 06 | Advanced     | Embedded, security, performance               | Planned     |
 
-### **Intermediate level: Systematic development**
+See the [course menu](courseMenu.md) for the curriculum.
 
-3. **System programming basics**
-   
-   - Advanced pointer operations
-   - Preprocessor directives and macros
-   - Structs, unions, and multi-file projects
+## Projects
 
-4. **Algorithmic problem-solving**
-   
-   - Implementing data structures such as linked lists, stacks, and queues
-   - Sorting and searching algorithms
-   - Code optimization techniques
+| Level        | Examples                                              |
+| ------------ | ----------------------------------------------------- |
+| Beginner     | Calculator, unit converter, number guessing game      |
+| Intermediate | Database engine, encryption utility, file processor   |
+| Advanced     | Multithreaded server, compiler, Linux kernel module   |
 
----
+## Module contract
 
-### **Advanced level: High-performance applications**
+| File          | Responsibility                     |
+| ------------- | ---------------------------------- |
+| `README.md`   | Objectives, concepts and exercises |
+| `main.c`      | Entry point and user interaction   |
+| Other `.c`    | Application logic                  |
+| `.h`          | Public interfaces                  |
+| `test_*.c`    | Tests for application logic        |
 
-5. **Low-level computing and systems programming**
-   
-   - Process and thread management (multithreading and concurrency)
-   - System calls and interprocess communication
-   - Network programming
+## Requirements
 
-6. **Specialized applications and optimization**
-   
-   - Embedded systems development
-   - Security and cryptography
-   - Performance-critical applications
+- Modules 01–04 use ISO C17 without compiler extensions.
+- Platform-specific code is isolated and documented.
+- Inputs are validated, errors handled and resources released.
+- Reusable logic has tests.
+- Changes pass tests on all three platforms with no compiler warnings.
+- External dependencies are documented and justified.
 
----
+## Planned
 
-## **Project-based learning**
+- CMake build and CTest setup
+- CI for Linux, macOS and Windows
+- Static analysis and formatting
 
-| **Skill level** | **Project examples**                                        | **Key concepts applied**                          |
-| --------------- | ----------------------------------------------------------- | ------------------------------------------------- |
-| Beginner        | Calculator apps, unit converters, number guessers           | Control structures, functions, basic input/output |
-| Intermediate    | Database systems, encryption tools, file processors         | Pointers, memory management, file operations      |
-| Advanced        | Multithreaded servers, kernel modules, compiler development | System calls, concurrency, low-level optimization |
+## Unresolved
 
----
-
-## **Learning approach**
-
-- **Conceptual understanding**: clear explanations with annotated code
-- **Hands-on practice**: exercises and structured projects
-- **Code refinement**: debugging, optimization, and best practices
-- **Collaborative learning**: work with peers and contribute to open source
-
----
-
-## **Getting started**
-
-1. **Set up the development environment**
-   
-   - Install GCC or Clang
-   - Configure an IDE or text editor
-
-2. **Follow the structured learning path**
-   
-   - Complete foundational modules
-   - Build practical projects
-   - Work on advanced challenges
-
-3. **Engage with the developer community**
-   
-   - Join discussions and forums
-   - Contribute to open source projects
-
-By following this structured approach, learners gain practical C programming expertise aligned with industry standards.
-
----
-
-## Get Started Today
+- Portability of modules 05 and 06
+  

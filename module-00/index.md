@@ -28,10 +28,14 @@ Complete the lessons in order:
 
 ## How to study this unit
 
-Read each lesson in sequence. Focus on key concepts, complete the knowledge checks, and try the practical activities. No previous programming experience is required; this unit builds historical context before you write code.
+Read each lesson in sequence. Focus on the key concepts, complete the knowledge checks, and try the practical activities.
+
+No previous programming experience is required. This unit builds historical context before you begin writing code.
 
 ## What comes next?
 
-After this unit, you will begin **Module 01: C Fundamentals**. You will learn how to approach programming problems, understand basic C syntax, write your first program, and compile and run it.
+After completing this unit, you will begin **Module 01: C Fundamentals**.
+
+You will learn how to approach programming problems, understand basic C syntax, write your first program, and compile and run it.
 
 The goal is to move from understanding C's history to using it to solve practical problems.

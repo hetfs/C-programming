@@ -1,188 +1,113 @@
 # Introduction to Programming
 
-Programming is the process of creating instructions that tell a computer how to perform tasks. It combines logical thinking, creativity, and problem-solving: programmers break problems into smaller steps and turn those steps into instructions a computer can execute.
+Programming is the process of creating instructions that tell a computer how to perform tasks. It combines logical thinking, creativity, and problem-solving to turn ideas into instructions a computer can execute.
 
-Before writing C code, you need to understand what programming is, how programming languages work, and how programmers approach problems.
+You interact with programs every day: a calculator performs calculations, a web browser displays websites, and a banking app manages transactions.
+
+Before learning C, it is important to understand what programming is, what programs do, and how programmers approach their work.
 
 ## Learning objectives
 
 By the end of this lesson, you should be able to:
 
-- Explain what programming is and what a program does.
-- Describe how programming languages communicate instructions.
-- Distinguish low-level and high-level languages.
-- Explain basic programming paradigms.
-- Break simple problems into steps and write basic pseudocode.
+- Explain what programming is and what a computer program does.
+- Identify examples of programs used in everyday life.
+- Explain why planning and testing are important in programming.
+- Describe the basic stages of developing a program.
 
 ## 1. What Is Programming?
 
-Programming is the process of writing instructions that tell a computer how to perform a task. You interact with programs every day: calculators, web browsers, banking apps, text editors, and games.
+Programming is the process of writing instructions that tell a computer how to perform a task. Computers can perform many operations, but they need instructions to know what to do.
 
-Programming is more than writing code. It involves understanding a problem, planning a solution, implementing it, and checking whether it works. Good programs aim for:
+Programming is more than writing code. It involves understanding the problem, deciding how to solve it, writing instructions, and checking the results.
 
-- **Correctness:** produces the expected results.
-- **Readability:** other people can understand the code.
-- **Efficiency:** uses resources appropriately.
-- **Maintainability:** can be updated without unnecessary difficulty.
+## 2. What Is a Computer Program?
 
-## 2. What Is a Programming Language?
+A computer program is a collection of instructions that a computer can execute to perform a task. Programs can be simple or complex.
 
-A programming language provides rules and instructions for expressing solutions to problems. Different languages suit different purposes.
-
-| Language | Common applications |
+| Program | What it does |
 |---|---|
-| C | Operating systems, embedded systems, system software |
-| Python | Automation, data analysis, application development |
-| Java | Enterprise applications, backend systems |
-| JavaScript | Web development |
-| SQL | Database queries |
+| Calculator | Performs mathematical calculations. |
+| Web browser | Allows users to access websites. |
+| Text editor | Creates and edits text documents. |
+| Media player | Plays audio and video files. |
+| Banking application | Supports financial transactions and account management. |
 
-Each language has its own **syntax** (how instructions must be written) and **semantics** (what those instructions mean). Programs must be translated or interpreted according to the language and execution environment.
+Although these programs serve different purposes, they all rely on instructions that tell a computer what to do.
 
-## 3. Categories of Programming Languages
+## 3. How Does a Program Work?
 
-**Low-level languages** work close to hardware:
+Many programs follow a simple pattern:
 
-- **Machine language:** binary instructions a processor executes directly.
-- **Assembly language:** human-readable instructions representing processor operations.
+**Input → Processing → Output**
 
-They give close hardware control but require knowledge of the processor architecture.
+- **Input:** Information provided to a program.
+- **Processing:** Operations performed on that information.
+- **Output:** The result produced by the program.
 
-**High-level languages** provide abstractions that make programming easier for humans, such as C, Python, Java, and JavaScript. They let programmers express instructions without writing every operation as a processor instruction.
+Example: a program that adds two numbers.
 
-C is sometimes called a **middle-level language** because it combines high-level structures with low-level memory and hardware control. This is an informal classification.
-
-## 4. Programming Paradigms
-
-A programming paradigm is an approach to organizing and writing programs.
-
-| Paradigm | Description | Examples |
-|---|---|---|
-| Procedural | Organizes instructions into procedures and functions. | C, Pascal |
-| Object-oriented | Organizes software around objects with data and behavior. | C++, Java |
-| Functional | Emphasizes computation through functions. | Haskell, Lisp |
-| Logic | Expresses problems using facts and logical rules. | Prolog |
-
-C primarily supports **procedural programming** and **structured programming**, which organizes program flow using decisions, loops, and functions.
-
-## 5. How Computers Process Programs
-
-A simple program commonly follows three stages:
-
-```text
-Input → Processing → Output
-```
-
-Example: add two numbers.
-
-```text
-Input: 10, 5
-Processing: 10 + 5
-Output: 15
-```
+- Input: 10 and 5
+- Processing: 10 + 5
+- Output: 15
 
 More advanced programs can also store information, make decisions, repeat operations, and communicate with other systems.
 
-## 6. Breaking Problems into Steps
+## 4. What Makes a Good Program?
 
-Before writing a program, understand the problem and divide it into smaller steps. This is called **problem decomposition**.
+A program should do more than simply run. It should also be reliable and understandable.
 
-For example, to calculate the average of three numbers:
+Good programs aim for:
 
-1. Receive the first number.
-2. Receive the second number.
-3. Receive the third number.
-4. Add the three numbers.
-5. Divide the total by three.
-6. Display the average.
+- **Correctness:** produces the expected results.
+- **Readability:** uses clear instructions other programmers can understand.
+- **Efficiency:** uses computing resources appropriately.
+- **Maintainability:** can be updated without unnecessary difficulty.
+- **Reliability:** behaves consistently under expected conditions.
 
-Breaking complex problems into smaller tasks makes them easier to understand, implement, and test.
+## 5. How Do Programmers Develop Programs?
 
-## 7. What Is an Algorithm?
+Writing a program is a process:
 
-An algorithm is a sequence of clear, ordered steps used to solve a problem. Everyday activities also follow algorithms, such as preparing tea. The order matters because changing the steps can change the result.
+**Understand the Problem → Plan a Solution → Write the Program → Run and Test → Improve the Program**
 
-Programming algorithms describe how a problem should be solved before the instructions are written in a programming language.
+1. **Understand the problem:** identify what needs to be solved.
+2. **Plan a solution:** decide how the program should work.
+3. **Write the program:** express the solution in a programming language.
+4. **Run and test:** check whether the program behaves as expected.
+5. **Improve the program:** correct problems and make useful improvements.
 
-## 8. Writing Pseudocode
-
-Pseudocode describes an algorithm using simple, readable instructions. It is not a programming language, so it does not need a compiler.
-
-Example — adding two numbers:
-
-```text
-START
-
-    GET first number
-    GET second number
-
-    total = first number + second number
-
-    DISPLAY total
-
-END
-```
-
-Pseudocode helps you focus on solving the problem rather than on language syntax. Later, you will translate these steps into C.
-
-## 9. From Problem to Program
-
-A typical programming workflow:
-
-```text
-Understand the Problem
-        ↓
-Plan the Solution
-        ↓
-Write the Algorithm
-        ↓
-Write the Code
-        ↓
-Run and Test
-        ↓
-Improve the Program
-```
-
-Following this process helps you avoid unnecessary coding and makes problems easier to solve.
+This process helps programmers avoid unnecessary work and produce better software.
 
 ## Key takeaways
 
-- Programming turns problem-solving ideas into computer instructions.
-- Programming languages provide rules for expressing those instructions.
-- Low-level languages work close to hardware; high-level languages provide abstractions.
-- C primarily supports procedural and structured programming.
-- Algorithms describe the steps required to solve problems.
-- Pseudocode helps plan solutions before writing code.
-- Good programming considers correctness, readability, efficiency, and maintainability.
+- Programming means creating instructions that tell computers how to perform tasks.
+- A program is a collection of instructions designed to accomplish a task.
+- Programs receive input, process information, and produce output.
+- Good programs should be correct, readable, efficient, maintainable, and reliable.
+- Programming involves understanding, planning, implementing, testing, and improving solutions.
 
 ## Knowledge Check
 
-1. What is the difference between a program and an algorithm?
-2. How do low-level and high-level languages differ?
-3. Why is pseudocode useful when solving problems?
+1. What is the difference between programming and a computer program?
+2. What are the three parts of the input-processing-output pattern?
+3. Why should programmers test their programs?
 
 ## Practical Exercises
 
-Complete these without writing C code.
+Complete these without writing code.
 
-**Exercise 1: Describe a daily activity**  
-Choose a simple activity, such as preparing breakfast. Write five to eight steps explaining how to complete it.
+**Exercise 1: Identify everyday programs**  
+List five programs you use in everyday life. For each one, describe what it does.
 
-**Exercise 2: Write pseudocode**  
-Write pseudocode for a program that calculates the area of a rectangle:
-
-```text
-Area = Length × Width
-```
-
-Your pseudocode should receive the length and width, calculate the area, and display the result.
+**Exercise 2: Identify input, processing, and output**  
+Think about a calculator that adds two numbers. Identify the information entered, the operation performed, and the result displayed.
 
 ## Further Reading
 
-- [CS Unplugged](https://csunplugged.org/en/) Explore computational thinking through practical activities without a computer.
-- [Code.org Unplugged](https://code.org/curriculum/unplugged) A collection of unplugged lessons for teaching computer science fundamentals.
-- [CS50: Introduction to Computer Science](https://cs50.harvard.edu/x/) Learn fundamental computer science and programming concepts.
+- [CS Unplugged](https://csunplugged.org/en/) Explore computer science concepts through practical activities.
+- [CS50: Introduction to Computer Science](https://cs50.harvard.edu/x/) — Explore introductory computer science and programming concepts.
 
 ## Next Lesson
 
-In the next lesson, you will prepare your development environment and learn how to get started with C. You will understand the role of a compiler, become familiar with the development tools, and prepare to write your first C program.
+In the next lesson, you will explore **Problem-Solving and Computational Thinking**. You will learn how to understand problems, identify what needs to be solved, and break larger tasks into smaller, manageable parts before writing code.

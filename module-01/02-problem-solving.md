@@ -101,7 +101,7 @@ A program should calculate the area of a rectangle. Identify the required inputs
 ## Further Reading
 
 - [CS Unplugged](https://csunplugged.org/en/) Explore computational thinking through practical activities.
-- [BBC Bitesize: Computational Thinking](https://www.bbc.co.uk/bitesize/topics/z7tp34j) — Learn about computational thinking concepts.
+- [BBC Bitesize: Computational Thinking](https://www.bbc.co.uk/bitesize/topics/z7tp34j) Learn about computational thinking concepts.
 
 ## Next Lesson
 

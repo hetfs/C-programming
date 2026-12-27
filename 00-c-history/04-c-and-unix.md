@@ -70,9 +70,9 @@ Research one Unix-like operating system, such as Linux or FreeBSD. Write a short
 
 ## Further Reading
 
-- "The Unix Heritage Society" (https://www.tuhs.org/)
-- "The Linux Kernel Documentation" (https://docs.kernel.org/)
-- "The Development of the C Language — Dennis Ritchie" (https://www.bell-labs.com/usr/dmr/www/chist.html)
+- [The Unix Heritage Society](https://www.tuhs.org/)
+- [The Linux Kernel Documentation](https://docs.kernel.org/)
+- [The Development of the C Language Dennis Ritchie](https://www.bell-labs.com/usr/dmr/www/chist.html)
 
 ## Next Lesson
 

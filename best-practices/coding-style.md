@@ -1,107 +1,119 @@
-# Secure Coding and Defensive Programming
+# C Coding Style
 
-Secure coding means handling data and resources safely to reduce defects and vulnerabilities. Defensive programming anticipates invalid input, unexpected conditions, and failures. These practices matter even in small programs.
+Consistent conventions for C programs throughout the course. Good style makes programs easier to read, review, debug, and maintain. The C language does not prescribe most of these conventions; they are a project standard.
 
-## 1. Validate Input
+## 1. General Principles
 
-Never assume input is valid. Check that it has the expected format, falls within acceptable limits, does not exceed available storage, and can be processed safely.
+Write code that is **readable**, **consistent**, **simple**, **maintainable**, and **portable**.
+
+## 2. Naming
+
+| Element | Convention | Example |
+|---|---|---|
+| Variables | `snake_case` | `temperature_value` |
+| Functions | `snake_case` | `convert_temperature` |
+| Structure tags | `snake_case` | `struct student_record` |
+| Enumerators | `UPPER_SNAKE_CASE` | `STATUS_SUCCESS` |
+| Macros | `UPPER_SNAKE_CASE` | `MAX_BUFFER_SIZE` |
+| Files | lowercase with hyphens | `temperature-converter.c` |
+
+Use descriptive names. Short names such as `i` are fine for small, familiar scopes like loop counters.
+
+## 3. Indentation and Formatting
+
+- Use four spaces, not tabs.
+- Keep lines within 80 characters.
+- Put spaces around binary operators and after commas.
 
 ```c
-int age;
+int result = first_value + second_value;
+printf("%d %d\n", first_value, second_value);
+```
 
-if (scanf("%d", &age) != 1) {
-    fprintf(stderr, "Invalid age.\n");
-    return 1;
+Always use braces for control structures, including single-statement bodies:
+
+```c
+if (temperature > 30) {
+    printf("High temperature.\n");
+} else {
+    printf("Temperature is within the expected range.\n");
 }
 ```
 
-`scanf` does not safely handle out-of-range numbers. For robust input handling, read a line with `fgets` and validate it before converting.
+Use the repository's `.clang-format` configuration:
 
-## 2. Check Array and Buffer Bounds
+```bash
+clang-format -i main.c
+clang-format --dry-run --Werror main.c
+```
 
-Accessing memory outside an object's valid bounds causes undefined behavior and can create security vulnerabilities.
+ClangFormat automates layout. It does not enforce naming conventions or good design.
+
+## 4. Comments
+
+Explain intent and non-obvious decisions, not what the code already says.
 
 ```c
-if (index >= 0 && index < array_size) {
-    printf("%d\n", values[index]);
+/* Prevent division when the divisor is zero. */
+if (divisor == 0) {
+    return 0;
 }
 ```
 
-Always verify indexes before accessing arrays, and never assume input will fit into a fixed-size buffer.
+Keep comments accurate when code changes.
 
-## 3. Manage Memory Safely
+## 5. Variables and Constants
 
-- Check whether allocation succeeds.
-- Access only valid allocated memory.
-- Do not use memory after it is released.
-- Release memory when it is no longer needed.
-- Never free the same allocation twice.
+Declare variables with meaningful names and initialize them when an appropriate value is available.
 
 ```c
-int *values = malloc(10 * sizeof *values);
-
-if (values == NULL) {
-    fprintf(stderr, "Memory allocation failed.\n");
-    return 1;
-}
-
-/* Use the allocated memory. */
-
-free(values);
-values = NULL;
+int student_count = 0;
+double average_score = 0.0;
 ```
 
-Memory ownership and lifetime become especially important with pointers and dynamic allocation.
-
-## 4. Handle Errors Explicitly
-
-Functions can fail. Check their return values and respond appropriately.
+Use `const` when an object should not be modified through that identifier.
 
 ```c
-FILE *file = fopen("data.txt", "r");
+const double conversion_factor = 1.8;
+```
 
-if (file == NULL) {
-    perror("Unable to open file");
-    return 1;
+Use macros for preprocessing tasks such as include guards and compile-time definitions. Do not treat macros and `const` variables as interchangeable.
+
+## 6. Functions
+
+Functions should have clear responsibilities and meaningful names. Prefer small functions that perform a well-defined task.
+
+```c
+double convert_celsius_to_fahrenheit(double celsius)
+{
+    return (celsius * 1.8) + 32.0;
 }
 ```
 
-Do not continue operating on resources that were not successfully acquired. Provide useful error messages without exposing sensitive information.
+Use parameters and return values to make data flow clear.
 
-## 5. Avoid Undefined Behavior
+## 7. General Recommendations
 
-Undefined behavior means the C standard places no requirements on what happens. Common causes include:
+- Avoid unnecessary global variables.
+- Check return values when failure is possible.
+- Release resources when no longer needed.
+- Prefer standard library functionality over unnecessary custom code.
+- Avoid deeply nested control structures when simpler logic works.
+- Do not optimize prematurely; prioritize correctness and clarity.
 
-- Accessing an array outside its bounds
-- Dereferencing an invalid pointer
-- Reading an uninitialized variable
-- Integer division by zero
-- Accessing an object outside its lifetime
+## 8. Before Submitting
 
-## 6. Use Safe Arithmetic
+1. Format source files with ClangFormat.
+2. Review the formatting changes.
+3. Check naming and readability.
+4. Remove unnecessary comments and unused code.
+5. Compile with the required warning settings.
+6. Verify the program behaves as expected.
 
-Signed integer overflow is undefined behavior in C. Check values before performing operations that could overflow or produce invalid results. Do not assume a calculation is safe just because its inputs are valid individually.
-
-## 7. Apply the Principle of Least Privilege
-
-Request only the permissions and resources the program needs. Avoid unnecessary access to files, directories, processes, and system resources. Use appropriate file permissions and validate file paths according to the application's requirements.
-
-## 8. Security Review Checklist
-
-Before considering a program complete, ask:
-
-- Are all external inputs validated?
-- Are array and buffer accesses within bounds?
-- Are pointers valid before use?
-- Are memory allocations checked?
-- Are resources released correctly?
-- Are errors handled explicitly?
-- Can arithmetic operations overflow?
-- Does the program avoid undefined behavior?
-- Does it request only necessary permissions?
+Formatting is one part of code quality; it does not replace testing, debugging, or review.
 
 ## Further Reading
 
+- [ClangFormat Documentation](https://clang.llvm.org/docs/ClangFormat.html)
 - [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c)
-- [CWE: Common Weakness Enumeration](https://cwe.mitre.org/)
-- [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)
+- [ISO C Standards](https://www.iso.org/standard/82075.html)

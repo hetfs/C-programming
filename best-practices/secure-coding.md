@@ -8,24 +8,78 @@ Apply each practice as the relevant language feature is introduced. Memory manag
 
 Never assume input is valid. Check its format, range, length, and whether it can be processed safely.
 
-Checking the return value of `scanf` detects some failures:
+Checking the return value of `scanf` detects some input failures, but it does not make every conversion safe. For example, converting a numeric value outside the range of the destination type with `%d` can cause undefined behavior.
+
+For robust integer input, read a line with `fgets` and convert it with `strtol`:
 
 ```c
-int age;
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-if (scanf("%d", &age) != 1) {
-    fprintf(stderr, "Invalid age.\n");
-    return 1;
+int main(void)
+{
+    char input[100];
+    char *end;
+    long parsed;
+
+    printf("Enter an age: ");
+
+    if (fgets(input, sizeof input, stdin) == NULL) {
+        fprintf(stderr, "Unable to read input.\n");
+        return EXIT_FAILURE;
+    }
+
+    if (strchr(input, '\n') == NULL && !feof(stdin)) {
+        int ch;
+
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+        }
+
+        fprintf(stderr, "Input is too long.\n");
+        return EXIT_FAILURE;
+    }
+
+    errno = 0;
+    parsed = strtol(input, &end, 10);
+
+    if (end == input || errno == ERANGE ||
+        parsed < INT_MIN || parsed > INT_MAX) {
+        fprintf(stderr, "Invalid age.\n");
+        return EXIT_FAILURE;
+    }
+
+    while (isspace((unsigned char)*end)) {
+        end++;
+    }
+
+    if (*end != '\0') {
+        fprintf(stderr, "Unexpected characters in input.\n");
+        return EXIT_FAILURE;
+    }
+
+    if (parsed < 0 || parsed > 150) {
+        fprintf(stderr, "Age is outside the accepted range.\n");
+        return EXIT_FAILURE;
+    }
+
+    printf("Age: %ld\n", parsed);
+    return EXIT_SUCCESS;
 }
 ```
 
-This alone does not make numeric input safe: converting a value outside the destination type's range causes undefined behavior. For robust handling, read a line with `fgets`, then convert with `strtol` and check:
+This example checks:
 
-- At least one digit was converted.
-- The entire input was consumed, apart from trailing whitespace.
-- No range error occurred (`errno`).
-- The result fits the destination type.
-- The value satisfies the application's requirements.
+- Whether input was read successfully.
+- Whether the input fits the buffer.
+- Whether at least one digit was converted.
+- Whether conversion caused a range error.
+- Whether the result fits in an `int`.
+- Whether unexpected characters remain.
+- Whether the value satisfies the application's requirements.
 
 Reject invalid input rather than silently accepting or modifying it.
 
@@ -37,17 +91,24 @@ Accessing an array outside its bounds causes undefined behavior and can create s
 #include <stddef.h>
 #include <stdio.h>
 
-int values[] = {10, 20, 30, 40, 50};
+int main(void)
+{
+    int values[] = {10, 20, 30, 40, 50};
 
-size_t index = 2;
-size_t array_size = sizeof values / sizeof values[0];
+    size_t index = 2;
+    size_t array_size = sizeof values / sizeof values[0];
 
-if (index < array_size) {
-    printf("%d\n", values[index]);
+    if (index < array_size) {
+        printf("%d\n", values[index]);
+    }
+
+    return 0;
 }
 ```
 
-When an index comes from signed input, validate it is non-negative before converting to `size_t`. For character buffers, ensure space for the data and the terminating null character. Never assume input fits a fixed-size buffer.
+When an index comes from signed input, validate that it is non-negative before converting it to `size_t`.
+
+For character buffers, ensure there is enough space for the data and the terminating null character. Never assume input fits a fixed-size buffer.
 
 ## 3. Manage Memory Safely
 
@@ -65,17 +126,22 @@ When using dynamic memory:
 #include <stdio.h>
 #include <stdlib.h>
 
-int *values = malloc(10 * sizeof *values);
+int main(void)
+{
+    int *values = malloc(10 * sizeof *values);
 
-if (values == NULL) {
-    fprintf(stderr, "Memory allocation failed.\n");
-    return EXIT_FAILURE;
+    if (values == NULL) {
+        fprintf(stderr, "Memory allocation failed.\n");
+        return EXIT_FAILURE;
+    }
+
+    /* Use the allocated memory. */
+
+    free(values);
+    values = NULL;
+
+    return EXIT_SUCCESS;
 }
-
-/* Use the allocated memory. */
-
-free(values);
-values = NULL;
 ```
 
 Setting a pointer to `NULL` after `free` prevents that pointer from retaining the old address. It does not update other pointers to the same allocation.
@@ -108,13 +174,13 @@ int main(void)
 }
 ```
 
-Check results of reading, writing, and closing files when their success matters. Do not continue using resources that were not successfully acquired. Provide useful error messages without exposing sensitive information.
+Check the results of reading, writing, and closing files when their success matters. Do not continue using resources that were not successfully acquired. Provide useful error messages without exposing sensitive information.
 
 ## 5. Avoid Undefined Behavior
 
-Undefined behavior means the C standard places no requirements on what happens. The compiler is not required to detect or report it, and its effects can vary by compiler, optimization settings, and environment.
+Undefined behavior means the C standard places no requirements on what happens. The compiler is not required to detect or report it. Its effects can vary with compiler, optimization settings, and environment.
 
-Common causes:
+Common causes include:
 
 - Accessing an array outside its bounds
 - Dereferencing a null or invalid pointer
@@ -129,15 +195,22 @@ Common causes:
 Check the divisor before dividing or taking a remainder:
 
 ```c
-int dividend = 10;
-int divisor = 2;
+#include <stdio.h>
 
-if (divisor != 0) {
-    int result = dividend / divisor;
-    int remainder = dividend % divisor;
+int main(void)
+{
+    int dividend = 10;
+    int divisor = 2;
 
-    printf("Result: %d\n", result);
-    printf("Remainder: %d\n", remainder);
+    if (divisor != 0) {
+        int result = dividend / divisor;
+        int remainder = dividend % divisor;
+
+        printf("Result: %d\n", result);
+        printf("Remainder: %d\n", remainder);
+    }
+
+    return 0;
 }
 ```
 
@@ -145,16 +218,23 @@ if (divisor != 0) {
 
 A signed integer has a limited representable range. A result outside that range causes undefined behavior.
 
+Check the value before incrementing:
+
 ```c
 #include <limits.h>
 #include <stdio.h>
 
-int value = INT_MAX;
+int main(void)
+{
+    int value = INT_MAX;
 
-if (value < INT_MAX) {
-    value++;
-} else {
-    printf("The value cannot be increased safely.\n");
+    if (value < INT_MAX) {
+        value++;
+    } else {
+        printf("The value cannot be increased safely.\n");
+    }
+
+    return 0;
 }
 ```
 
@@ -162,17 +242,21 @@ Check arithmetic boundaries before performing operations that could overflow. Ne
 
 ## 6. Use Safe Arithmetic
 
-Validate values before operations that could overflow. For adding two non-negative integers:
+Validate values before operations that could overflow.
+
+For adding two non-negative integers:
 
 ```c
 #include <limits.h>
 #include <stdbool.h>
 
-bool can_add(int a, int b)
+bool can_add_nonnegative(int a, int b)
 {
-    return a <= INT_MAX - b;
+    return a >= 0 && b >= 0 && a <= INT_MAX - b;
 }
 ```
+
+The function first checks that both operands are non-negative. It then checks whether their sum fits in an `int`.
 
 Other operand combinations require checks for both upper and lower limits.
 
@@ -182,26 +266,54 @@ Check multiplication when calculating allocation sizes:
 #include <stdint.h>
 #include <stdlib.h>
 
-size_t count = 10;
+int main(void)
+{
+    size_t count = 10;
 
-if (count > SIZE_MAX / sizeof(int)) {
-    return EXIT_FAILURE;
-}
+    if (count > SIZE_MAX / sizeof(int)) {
+        return EXIT_FAILURE;
+    }
 
-int *values = malloc(count * sizeof *values);
+    int *values = malloc(count * sizeof *values);
 
-if (values == NULL) {
-    return EXIT_FAILURE;
+    if (values == NULL) {
+        return EXIT_FAILURE;
+    }
+
+    /* Use the allocated memory. */
+
+    free(values);
+    return EXIT_SUCCESS;
 }
 ```
 
-Valid individual inputs do not guarantee the combined result can be represented.
+Valid individual inputs do not guarantee that the combined result can be represented.
 
-## 7. Apply the Principle of Least Privilege
+## 7. Protect Format Strings
 
-Request only the permissions and resources a program needs. Avoid unnecessary access to files, directories, processes, and system resources. Use appropriate file permissions and validate file paths. Do not run programs with elevated privileges unless they genuinely require them.
+Never use untrusted input as a format string. Format strings control how functions such as `printf` interpret their arguments.
 
-## 8. Use Compiler Warnings and Testing
+Unsafe:
+
+```c
+printf(user_input);
+```
+
+Safer:
+
+```c
+printf("%s", user_input);
+```
+
+Use a constant format string and pass external data as an argument. This prevents input containing format specifiers from being interpreted as instructions to the formatting function.
+
+## 8. Apply the Principle of Least Privilege
+
+Request only the permissions and resources a program needs. Avoid unnecessary access to files, directories, processes, and system resources.
+
+Use appropriate file permissions and validate file paths. Do not run programs with elevated privileges unless they genuinely require them.
+
+## 9. Use Compiler Warnings and Testing
 
 Compile with:
 
@@ -211,13 +323,17 @@ clang -std=c17 -Wall -Wextra -Wpedantic program.c -o program
 
 Understand and resolve warnings rather than ignoring them. As the course progresses, use additional tools where appropriate:
 
-- **AddressSanitizer** — detects many memory access errors.
-- **UndefinedBehaviorSanitizer** — detects several forms of undefined behavior.
-- **Automated tests** — check normal, boundary, and failure cases.
+- **AddressSanitizer (ASan)** detects many memory access errors.
+- **UndefinedBehaviorSanitizer (UBSan)** detects several forms of undefined behavior.
+- **Automated tests** check normal, boundary, and failure cases.
 
-Testing does not prove a program is free from defects, but it helps identify problems before they reach users.
+Sanitizers help identify defects during instrumented program execution. Their support depends on the compiler, target platform, and installed runtime.
 
-## 9. Security Review Checklist
+See [Sanitizer Support and Usage](sanitizers.md) for platform guidance, compiler commands, CMake integration, and troubleshooting.
+
+Testing does not prove that a program is free from defects, but it helps identify problems before they reach users.
+
+## 10. Security Review Checklist
 
 Before considering a program complete, ask:
 
@@ -228,6 +344,7 @@ Before considering a program complete, ask:
 - Are resources released correctly?
 - Are function return values checked?
 - Are arithmetic operations protected against overflow?
+- Are format strings constant and trusted?
 - Does the program avoid undefined behavior?
 - Are compiler warnings understood and resolved?
 - Has the program been tested with normal, boundary, and invalid inputs?

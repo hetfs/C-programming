@@ -120,6 +120,8 @@ Use comments to explain decisions and non-obvious behavior, not to repeat what t
 - [C Language Reference](https://en.cppreference.com/w/c)
 - [C Input/Output Library](https://en.cppreference.com/w/c/io)
 
-## Next Lesson
+### Next Lesson
 
-[Variables, Data Types, and Operators](11-variables.md) (planned).
+[Variables, Data Types, and Operators](11-variables.md)
+
+Learn how to store values, work with data types, and perform calculations in C.

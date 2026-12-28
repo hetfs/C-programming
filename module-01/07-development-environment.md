@@ -1,4 +1,4 @@
-# Lesson 1: Understanding the C Development Environment
+# Understanding the C Development Environment
 
 Before writing your first C program, you need an environment for creating source files, compiling, running, and testing them. This course uses a consistent toolchain across Linux, macOS, and Windows.
 

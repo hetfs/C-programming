@@ -1,9 +1,8 @@
-
 # C Fundamentals
 
 Programming begins with problem-solving. Before writing code, you need to understand how programs work, how solutions are planned, and how programming languages communicate instructions to computers.
 
-This module introduces programming from first principles and gradually moves into writing, compiling, organizing, and testing C programs. You will develop a foundation in the C programming language while learning how to approach problems and build practical solutions.
+This module introduces programming from first principles and progressively moves into writing, compiling, organizing, and testing C programs. You will build a foundation in the C programming language while developing the problem-solving skills needed to create practical software.
 
 No previous programming experience is required.
 
@@ -12,17 +11,17 @@ No previous programming experience is required.
 By the end of this module, you should be able to:
 
 - Apply computational thinking to break problems into manageable steps.
-- Describe programming language levels and explain where C fits.
+- Describe the levels of programming languages and explain where C fits.
 - Explain how compilers, assemblers, interpreters, and other language processors work.
 - Describe C's characteristics, standards, and common applications.
 - Set up and verify a C development environment.
-- Write, compile, and run C17 programs.
+- Write, compile, run, and modify C17 programs.
 - Use variables, data types, operators, conditionals, loops, and functions.
 - Explain function declarations, definitions, scope, and recursion.
-- Organize programs using header and source files.
+- Organize multi-file programs using header and source files.
 - Handle command-line arguments, validate input, and report errors.
-- Design and run tests using normal, boundary, invalid, and error-condition inputs.
-- Automate builds and tests using CMake, Ninja, and CTest.
+- Design and execute tests using normal, boundary, invalid, and error-condition inputs.
+- Automate project builds and tests using CMake, Ninja, and CTest.
 
 ## Prerequisites
 
@@ -35,11 +34,11 @@ You should be comfortable with:
 - Opening and using a terminal.
 - Running basic commands.
 
-The lessons introduce programming concepts and development tools progressively.
+The lessons introduce programming concepts and development tools progressively. You do not need prior experience with C or another programming language.
 
 ## Learning Path
 
-Complete the lessons in order. Each lesson builds on concepts introduced earlier and prepares you for the next stage.
+Complete the lessons in sequence. Each lesson builds on concepts introduced earlier and prepares you for the next stage.
 
 | Lesson | Topic | What you will learn |
 |---|---|---|
@@ -70,19 +69,25 @@ The course uses Clang-based toolchains across its supported platforms.
 | macOS | Apple Clang via Xcode Command Line Tools |
 | Windows | Clang through llvm-mingw |
 
-The shared build and testing tools are:
+The course also uses the following build and testing tools:
 
 | Tool | Purpose |
 |---|---|
 | [CMake](https://cmake.org/) | Configure projects and generate build files. |
 | [Ninja](https://ninja-build.org/) | Execute generated build instructions. |
-| CTest | Register, run, and report automated tests. It is included with CMake. |
+| CTest | Run registered tests and report their results. It is included with CMake. |
 
-The course requires **CMake 3.21 or newer**. Use the latest stable release available for your platform.
+The course requires **CMake 3.21 or newer** for its build and testing exercises. Use a current stable release of CMake and Ninja for your platform.
 
 You will begin by compiling programs directly with Clang. CMake, Ninja, and CTest are introduced in Lesson 16 when you automate the Unit Converter's build and tests.
 
-The course uses **ISO C17** as its language baseline for Modules 01–04. Compiler extensions are disabled for these modules to encourage portable, standards-compliant programming.
+### C Language Standard
+
+The course uses **ISO C17** as its primary language baseline for Modules 01–04. Compiler extensions are disabled for these modules to encourage portable, standards-compliant programming.
+
+C23 features are introduced progressively throughout the course when learners have the necessary background. Examples that require C23 will identify the standard requirement and relevant compiler support.
+
+See [C Language Standards](../best-practices/c-language-standards.md) for the course's standards policy.
 
 You may use your preferred code editor, terminal emulator, shell, font, and theme. HETFS configuration repositories are optional and are not required to complete the course.
 
@@ -104,9 +109,9 @@ Programming becomes easier when you understand why a solution works and how to i
 
 ## Assessment Project: Unit Converter
 
-Throughout this module, you will progressively build a **Unit Converter**. The project applies the concepts introduced in each lesson and gives you practical experience developing a C program.
+Throughout this module, you will progressively develop a **Unit Converter**. This project applies the concepts introduced in the lessons and gives you practical experience building a C application.
 
-The project introduces:
+The project brings together:
 
 - Command-line input and program output.
 - Variables, data types, and arithmetic operations.
@@ -116,9 +121,11 @@ The project introduces:
 - Command-line arguments and input validation.
 - Error handling and exit status.
 - Unit and integration testing.
-- Automated builds and tests with CMake, Ninja, and CTest.
+- Automated builds and tests using CMake, Ninja, and CTest.
 
-The completed project should:
+### Project Requirements
+
+The completed application should:
 
 - Produce correct conversion results.
 - Accept and validate supported command-line arguments.
@@ -129,21 +136,21 @@ The completed project should:
 - Use a maintainable multi-file structure.
 - Include tests that verify expected behavior and important failure conditions.
 
-The project grows alongside your understanding. You will not implement every feature at the beginning. Each lesson introduces concepts that you will apply to the project as you progress.
+The project develops alongside your understanding. You will not implement every feature at the beginning. Each lesson introduces concepts that you will progressively apply to the project.
 
 ## Completion
 
-To complete this module, you should be able to:
+By the end of this module, you should be able to:
 
 - Plan a solution before writing code.
-- Write, compile, and run a C17 program.
-- Explain the structure and behavior of your program.
+- Write, compile, run, and modify a C17 program.
+- Explain the structure and behavior of a C program.
 - Use variables, operators, conditionals, loops, and functions.
 - Organize code into header and source files.
 - Validate command-line input and handle errors.
-- Build and test your application.
-- Explain the purpose of your tests and the results they verify.
+- Configure builds and execute automated tests.
+- Explain what your tests verify and interpret their results.
 
-Complete the Unit Converter project and meet the applicable [assessment criteria](../README.md#assessment-and-completion).
+Apply these skills to the Unit Converter assessment project and meet the applicable [assessment criteria](../README.md#assessment-and-completion).
 
 After completing this module, you will have a foundation in C programming and be ready to explore memory, strings, files, and debugging in the next module.

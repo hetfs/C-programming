@@ -1,103 +1,107 @@
-# Secure and Defensive C
+# Secure Coding and Defensive Programming
 
-Rules for handling data and resources safely in all course programs. See also the [coding style](coding-style.md).
+Secure coding means handling data and resources safely to reduce defects and vulnerabilities. Defensive programming anticipates invalid input, unexpected conditions, and failures. These practices matter even in small programs.
 
-## Validate Input
+## 1. Validate Input
 
-Treat all external input as untrusted: check its format, range, and length. Read a line, then convert and check it.
+Never assume input is valid. Check that it has the expected format, falls within acceptable limits, does not exceed available storage, and can be processed safely.
 
 ```c
-#include <errno.h>
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+int age;
 
-bool read_int(FILE *stream, int *out)
-{
-    char line[64];
-    if (fgets(line, sizeof line, stream) == NULL) {
-        return false;
-    }
-    if (strchr(line, '\n') == NULL && !feof(stream)) {
-        return false; // Line too long
-    }
-
-    char *end;
-    errno = 0;
-    long value = strtol(line, &end, 10);
-    if (end == line || (*end != '\n' && *end != '\0')) {
-        return false;
-    }
-    if (errno == ERANGE || value < INT_MIN || value > INT_MAX) {
-        return false;
-    }
-    *out = (int)value;
-    return true;
+if (scanf("%d", &age) != 1) {
+    fprintf(stderr, "Invalid age.\n");
+    return 1;
 }
 ```
 
-After a "too long" result, the rest of the line is still unread. Stop or discard it.
+`scanf` does not safely handle out-of-range numbers. For robust input handling, read a line with `fgets` and validate it before converting.
 
-## Stay Within Bounds
+## 2. Check Array and Buffer Bounds
 
-- Check an index before using it: `index < count`, and also `index >= 0` for signed types.
-- Pass each buffer's size along with its pointer.
-- Never use `gets`. Avoid `strcpy` and `sprintf` when the length isn't proven; `snprintf` limits output, so check for truncation.
-- Never pass input as a format string: use `printf("%s", text)`, not `printf(text)`.
-
-## Manage Memory
-
-- Check that `count * sizeof *items` cannot overflow, then check the allocation.
-- Never use memory after freeing it, or free it twice.
-- Decide which code owns and frees each allocation.
+Accessing memory outside an object's valid bounds causes undefined behavior and can create security vulnerabilities.
 
 ```c
-if (count == 0 || count > SIZE_MAX / sizeof(int)) {
-    return false;
+if (index >= 0 && index < array_size) {
+    printf("%d\n", values[index]);
 }
-int *values = malloc(count * sizeof *values);
+```
+
+Always verify indexes before accessing arrays, and never assume input will fit into a fixed-size buffer.
+
+## 3. Manage Memory Safely
+
+- Check whether allocation succeeds.
+- Access only valid allocated memory.
+- Do not use memory after it is released.
+- Release memory when it is no longer needed.
+- Never free the same allocation twice.
+
+```c
+int *values = malloc(10 * sizeof *values);
+
 if (values == NULL) {
-    return false;
+    fprintf(stderr, "Memory allocation failed.\n");
+    return 1;
 }
-// Use values
+
+/* Use the allocated memory. */
+
 free(values);
+values = NULL;
 ```
 
-`SIZE_MAX` is in `<stdint.h>`.
+Memory ownership and lifetime become especially important with pointers and dynamic allocation.
 
-## Handle Errors
+## 4. Handle Errors Explicitly
 
-Check every call that can fail, including `fclose` after writing. Don't use a resource you failed to acquire, and release what you did acquire. Error messages must not expose secrets.
-
-## Avoid Undefined Behavior
-
-Undefined behavior means the C standard sets no requirements on the result. Common causes: out-of-bounds access, invalid pointers, uninitialized variables, division by zero, and signed overflow.
-
-Check arithmetic before performing it:
+Functions can fail. Check their return values and respond appropriately.
 
 ```c
-bool checked_add(int a, int b, int *out)
-{
-    if ((b > 0 && a > INT_MAX - b) || (b < 0 && a < INT_MIN - b)) {
-        return false;
-    }
-    *out = a + b;
-    return true;
+FILE *file = fopen("data.txt", "r");
+
+if (file == NULL) {
+    perror("Unable to open file");
+    return 1;
 }
 ```
 
-## Least Privilege
+Do not continue operating on resources that were not successfully acquired. Provide useful error messages without exposing sensitive information.
 
-Request only the permissions and resources the program needs. Validate file paths that come from input.
+## 5. Avoid Undefined Behavior
 
-## Verify
+Undefined behavior means the C standard places no requirements on what happens. Common causes include:
 
-Run tests with sanitizers, enabled by default in Linux and macOS builds. Sanitizers find only problems on code paths that run, so also review the code.
+- Accessing an array outside its bounds
+- Dereferencing an invalid pointer
+- Reading an uninitialized variable
+- Integer division by zero
+- Accessing an object outside its lifetime
 
-## References
+## 6. Use Safe Arithmetic
+
+Signed integer overflow is undefined behavior in C. Check values before performing operations that could overflow or produce invalid results. Do not assume a calculation is safe just because its inputs are valid individually.
+
+## 7. Apply the Principle of Least Privilege
+
+Request only the permissions and resources the program needs. Avoid unnecessary access to files, directories, processes, and system resources. Use appropriate file permissions and validate file paths according to the application's requirements.
+
+## 8. Security Review Checklist
+
+Before considering a program complete, ask:
+
+- Are all external inputs validated?
+- Are array and buffer accesses within bounds?
+- Are pointers valid before use?
+- Are memory allocations checked?
+- Are resources released correctly?
+- Are errors handled explicitly?
+- Can arithmetic operations overflow?
+- Does the program avoid undefined behavior?
+- Does it request only necessary permissions?
+
+## Further Reading
 
 - [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c)
-- [Common Weakness Enumeration](https://cwe.mitre.org/)
+- [CWE: Common Weakness Enumeration](https://cwe.mitre.org/)
 - [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)

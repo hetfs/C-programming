@@ -168,4 +168,6 @@ Output:
 
 ## Next lesson
 
-[Conditionals and loops](12-conditionals-loops.md) (planned).
+[Conditionals and loops](12-conditionals-loops.md) 
+
+you will learn how to control the flow of a program using conditions and loops.

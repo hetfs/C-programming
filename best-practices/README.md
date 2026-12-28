@@ -1,4 +1,3 @@
-
 # Best Practices
 
 This directory contains engineering guidelines for writing reliable, readable, maintainable, secure, and portable C programs. These guidelines apply throughout the course, from introductory exercises to larger assessment projects.
@@ -43,6 +42,19 @@ Covers practices for preventing common programming errors and reducing security 
 - Error handling
 - Defensive programming
 - Avoiding undefined behavior
+
+### Sanitizer Support and Usage
+
+File: [sanitizers.md](./sanitizers.md)
+
+Explains how to use runtime sanitizers and verify support across the course's development platforms:
+
+- AddressSanitizer and UndefinedBehaviorSanitizer
+- Compiler and runtime requirements
+- Linux, macOS, and Windows support considerations
+- Direct Clang commands
+- CMake integration
+- Sanitizer reports, limitations, and troubleshooting
 
 ### Testing
 
@@ -98,7 +110,7 @@ A practical approach is to:
 
 Some practices become more important as programs grow. For example, memory ownership and resource cleanup receive greater attention when studying pointers, dynamic memory, and file handling. Similarly, build-system practices become more relevant as projects introduce multiple source files, libraries, and automated tests.
 
-Use the guides together where their subjects overlap. For example, portability and language-standard compliance influence compiler configuration, while secure coding and testing work together to improve program reliability.
+Use the guides together where their subjects overlap. For example, portability and language-standard compliance influence compiler configuration, while secure coding, sanitizers, and testing work together to improve program reliability.
 
 ## Scope and Maintenance
 

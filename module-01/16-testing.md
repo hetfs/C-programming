@@ -1,66 +1,75 @@
-
-# 16: Testing
+# Testing
 
 Verify that a program behaves as expected and find defects early.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
 - Explain why compiling successfully does not prove correctness.
-- Choose normal, boundary, invalid, and error-condition tests.
+- Select normal, boundary, invalid, and error-condition test cases.
 - Write unit tests for C functions.
 - Distinguish unit, integration, and system testing.
-- Install CMake and Ninja, and automate tests with CTest.
-- Investigate test failures and explain the limitations of test coverage.
+- Install CMake and Ninja and automate tests with CTest.
+- Investigate test failures and understand the limitations of test coverage.
 
 ## Prerequisites
 
 - [Header and Source Files](14-header-source-files.md)
 - [Arguments, Input Validation, and Exit Status](15-arguments-validation.md)
 
-## Why test?
+## Why Test?
 
-The compiler checks whether code follows the language rules. Tests check whether the program behaves correctly when it runs.
+The compiler checks whether source code follows the language rules and can be translated by the compiler. It does not prove that the resulting program produces correct results.
 
-A test supplies an input, defines the expected result, and compares it with the actual result.
+Testing checks how a program behaves when it runs.
 
-A test passes when the observed behavior matches the expected behavior. It fails when the result differs.
+A test provides an input, defines the expected behavior, and compares that expectation with the observed result.
 
-### Types of tests
+- A test passes when the observed behavior meets the expectation.
+- A test fails when the observed behavior does not meet the expectation.
 
-Different tests examine different parts of a program.
+Testing helps identify defects before they become harder to investigate or affect users.
 
-| Test type | What it checks | Unit Converter example |
+### Types of Tests
+
+Different testing levels examine different parts of a program.
+
+| Test Type | What It Checks | Unit Converter Example |
 |---|---|---|
-| Unit | One small part, usually a function | Test `celsius_to_fahrenheit` |
-| Integration | Multiple parts working together | Run the converter and check its output |
-| System | The complete application in its intended environment | Build, launch, and use the application on each platform |
+| Unit | A small, isolated part of a program, usually a function | Test `celsius_to_fahrenheit` with known values. |
+| Integration | Multiple components working together | Run the converter and verify its command-line output. |
+| System | The complete application in its intended environment | Build and run the converter on each supported platform. |
 
 A small project can use unit and integration tests without requiring a large testing framework.
 
-## Choose test cases
+## Choose Test Cases
 
-Do not test only ordinary inputs. Include values that exercise expected behavior, boundaries, and failure conditions.
+Do not test only ordinary inputs. Include cases that exercise expected behavior, important boundaries, and failure conditions.
 
-| Category | Input | Expected behavior |
+| Category | Input | Expected Behavior |
 |---|---|---|
-| Normal | `c-to-f 25` | Display `77.00` |
-| Normal | `f-to-c 77` | Display `25.00` |
-| Boundary | `c-to-f -273.15` | Accept the value |
-| Below boundary | `c-to-f -300` | Reject the value |
-| Invalid | `c-to-f abc` | Reject non-numeric input |
-| Invalid | `c-to-f 25abc` | Reject trailing characters |
-| Error condition | `k-to-c 25` | Reject unsupported conversion |
-| Error condition | No arguments | Display usage information and return a failure status |
+| Normal | `c-to-f 25` | Display `77.00`. |
+| Normal | `f-to-c 77` | Display `25.00`. |
+| Boundary | `c-to-f -273.15` | Accept the value. |
+| Boundary | `f-to-c -459.67` | Accept the value. |
+| Below Boundary | `c-to-f -300` | Reject the value. |
+| Invalid | `c-to-f abc` | Reject non-numeric input. |
+| Invalid | `c-to-f 25abc` | Reject trailing characters. |
+| Error Condition | `k-to-c 25` | Reject the unsupported conversion. |
+| Error Condition | No arguments | Display usage information and return a failure status. |
 
-A boundary test checks behavior at or near a limit. For example, `-273.15` Celsius is valid because it represents absolute zero. A lower temperature must be rejected.
+A boundary test checks behavior at or near an important limit.
+
+For example, `-273.15` degrees Celsius represents absolute zero. The converter should accept that value and reject temperatures below it.
 
 Testing different categories helps reveal defects that ordinary inputs might not expose.
 
-## Write a unit test
+## Write a Unit Test
 
-You can test the conversion functions without launching the complete application.
+A unit test checks a small part of a program independently of the complete application.
+
+You can test the conversion functions without launching the converter.
 
 In the `unit-converter` folder created in Lesson 14, create a `tests` directory and add `test_convert.c`:
 
@@ -135,16 +144,33 @@ int main(void)
 
 The test program calls each conversion function with known inputs and compares the actual results with expected values.
 
-Floating-point calculations can produce small representation and rounding differences. For that reason, the tests use a **tolerance** instead of requiring exact equality.
+### Understanding the Comparison
+
+Floating-point calculations can produce small representation and rounding differences. Therefore, these tests use a **tolerance** rather than requiring exact equality.
+
+The tolerance defines the maximum acceptable difference between the actual and expected values.
+
+The comparison:
+
+```c
+if (!(difference <= tolerance))
+```
+
+also rejects NaN results. A comparison involving NaN is false, so negating the condition makes the test fail.
 
 The `check_conversion` function returns:
 
 - `1` when the test passes.
 - `0` when the test fails.
 
-The `main` function counts failures and returns `EXIT_SUCCESS` when all tests pass or `EXIT_FAILURE` when one or more tests fail.
+The `main` function counts failed tests and returns:
 
-### Compile and run the unit test manually
+- `EXIT_SUCCESS` when all tests pass.
+- `EXIT_FAILURE` when one or more tests fail.
+
+The test program is deliberately simple. It provides enough functionality for this project without introducing an external testing framework.
+
+### Compile and Run the Unit Test Manually
 
 Before automating the tests, compile and run the test program directly.
 
@@ -176,23 +202,25 @@ PASS: -40 F to C
 All conversion tests passed.
 ```
 
-This manual command helps you understand how a test works. However, as a project grows, running and maintaining individual commands becomes inconvenient. CMake and CTest can automate this process.
+This manual command helps you understand how a test works. As a project grows, however, running and maintaining individual compiler commands becomes inconvenient.
+
+CMake and CTest help automate the build and testing process.
 
 ## Install CMake and Ninja
 
-The automated testing exercises use two additional development tools:
+The automated testing exercises use three tools:
 
 - **CMake:** Configures a project and generates build files for a selected build system.
 - **Ninja:** Executes the build instructions generated by CMake.
-- **CTest:** Runs the tests registered in the CMake project. CTest is included with CMake, so you do not need to install it separately.
+- **CTest:** Runs the tests registered in the CMake project. CTest is included with CMake and does not require a separate installation.
 
-### CMake version requirement
+### CMake Version Requirement
 
-The project requires **CMake 3.21 or newer**. This is the minimum supported version, not the recommended installation version.
+The course requires **CMake 3.21 or newer**. This is the minimum supported version, not the recommended installation version.
 
-Install the latest stable CMake release available for your operating system. Avoid release candidates and development builds.
+Install a current stable CMake release for your operating system. Avoid release candidates and development builds.
 
-Use the official [CMake downloads page](https://cmake.org/download/) to check the latest stable release and obtain the appropriate installer.
+Use the official [CMake downloads page](https://cmake.org/download/) to check available releases and obtain the appropriate installer.
 
 ### Linux
 
@@ -219,7 +247,7 @@ sudo dnf install ninja-build
 
 For CMake, first check whether your distribution provides a version that meets the course requirement.
 
-If the available version is older than 3.21, or you want the latest stable release, use the official [CMake downloads page](https://cmake.org/download/).
+If the available version is older than 3.21, or you want a newer stable release, use the official [CMake downloads page](https://cmake.org/download/).
 
 Choose the Linux binary distribution that matches your system architecture and follow its installation instructions.
 
@@ -236,7 +264,7 @@ brew update
 brew install cmake ninja
 ```
 
-Check the installed CMake version. If Homebrew does not provide the latest stable release, use the official [CMake downloads page](https://cmake.org/download/).
+Check the installed CMake version. If Homebrew does not provide a version that meets the course requirement, use the official [CMake downloads page](https://cmake.org/download/).
 
 ### Windows (PowerShell 7)
 
@@ -256,9 +284,9 @@ winget install --id Ninja-build.Ninja --exact
 
 Open a new PowerShell 7 terminal after installation so it loads the updated environment variables.
 
-Check the installed CMake version. If WinGet provides a version older than 3.21, or you want the latest stable release, use the official [CMake downloads page](https://cmake.org/download/).
+Check the installed CMake version. If WinGet provides a version older than 3.21, use the official [CMake downloads page](https://cmake.org/download/).
 
-### Verify the installation
+### Verify the Installation
 
 Open a new terminal and run:
 
@@ -280,17 +308,17 @@ If a command is not recognized, check that its installation directory is include
 
 You are now ready to configure, build, and test the Unit Converter project.
 
-## Automate tests with CMake and CTest
+## Automate Tests with CMake and CTest
 
 The tools have separate responsibilities:
 
 | Tool | Responsibility |
 |---|---|
-| CMake | Configures the project and generates build files |
-| Ninja | Executes the generated build instructions |
-| CTest | Runs registered tests and reports their results |
+| CMake | Configures the project and generates build files. |
+| Ninja | Executes the generated build instructions. |
+| CTest | Runs registered tests and reports their results. |
 
-CTest does not automatically discover every possible test. You must register tests in the CMake configuration.
+CTest does not automatically discover every possible test. Tests must be registered in the CMake configuration.
 
 ### Create CMakeLists.txt
 
@@ -305,12 +333,19 @@ set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_compile_options(-Wall -Wextra -Wpedantic)
-
 add_executable(converter
     main.c
     convert.c
 )
+
+if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(converter
+        PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+    )
+endif()
 
 include(CTest)
 
@@ -323,6 +358,15 @@ if(BUILD_TESTING)
     target_include_directories(test_convert
         PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
     )
+
+    if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(test_convert
+            PRIVATE
+                -Wall
+                -Wextra
+                -Wpedantic
+        )
+    endif()
 
     add_test(
         NAME conversion_functions
@@ -379,56 +423,116 @@ if(BUILD_TESTING)
 endif()
 ```
 
-This configuration defines two executables:
+This configuration defines two executable targets:
 
 - `converter` builds the application from `main.c` and `convert.c`.
 - `test_convert` builds the unit test program with the conversion functions.
 
+### Understand the Configuration
+
+The C standard settings request C17 and disable compiler extensions:
+
+```cmake
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+```
+
+The `add_executable` commands define the application and test targets.
+
 The `target_include_directories` command makes the project root available when the test source includes `convert.h`.
+
+The compiler warning options are attached to individual targets with `target_compile_options`. The compiler ID check prevents Clang and GCC-specific warning flags from being passed to unsupported compilers.
 
 The `include(CTest)` command makes CTest available and provides the `BUILD_TESTING` option. When testing is enabled, the configuration registers tests with `add_test`.
 
+### Understand the Registered Tests
+
+The configuration registers seven tests:
+
+| Test | Type | What It Verifies |
+|---|---|---|
+| `conversion_functions` | Unit | The conversion functions return expected results. |
+| `celsius_to_fahrenheit` | Integration | The application converts Celsius to Fahrenheit. |
+| `fahrenheit_to_celsius` | Integration | The application converts Fahrenheit to Celsius. |
+| `rejects_invalid_number` | Integration | The application rejects non-numeric input. |
+| `rejects_below_absolute_zero` | Integration | The application rejects temperatures below absolute zero. |
+| `rejects_unsupported_conversion` | Integration | The application rejects an unsupported conversion. |
+| `rejects_missing_arguments` | Integration | The application rejects missing command-line arguments. |
+
 The successful command-line tests use `PASS_REGULAR_EXPRESSION` to check for expected output.
 
-The invalid-input tests use `WILL_FAIL TRUE`. This tells CTest to treat a nonzero exit status as the expected result.
+For example:
 
-These failure tests verify the exit status. They do not independently verify the exact error message.
+```cmake
+set_tests_properties(
+    celsius_to_fahrenheit
+    PROPERTIES PASS_REGULAR_EXPRESSION "Result: 77\\.00"
+)
+```
 
-### Configure and build
+This tells CTest that the test passes when the program output contains the specified text.
+
+The invalid-input tests use:
+
+```cmake
+PROPERTIES WILL_FAIL TRUE
+```
+
+This tells CTest to treat a nonzero exit status as the expected result.
+
+**Important:** These failure tests verify the exit status. They do not independently verify the exact error message. A program could return a failure status for the wrong reason and still satisfy this particular check.
+
+More detailed tests can verify error output and other expected behavior.
+
+### Configure and Build
 
 Run these commands from the `unit-converter` folder.
 
 **Linux and macOS:**
 
 ```bash
-cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang
+cmake -S . -B build -G Ninja \
+  -DCMAKE_C_COMPILER=clang \
+  -DCMAKE_BUILD_TYPE=Debug
+
 cmake --build build
 ```
 
 **Windows (PowerShell 7):**
 
+The course uses llvm-mingw. Its compiler target must match the Windows architecture selected during Lesson 08.
+
+For an x86-64 Windows installation:
+
 ```powershell
-cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang
+cmake -S . -B build -G Ninja `
+  -DCMAKE_C_COMPILER=C:/Tools/llvm-mingw/bin/x86_64-w64-mingw32-clang.exe `
+  -DCMAKE_BUILD_TYPE=Debug
+
 cmake --build build
 ```
+
+For Windows on ARM, select the corresponding `aarch64-w64-mingw32-clang.exe` compiler instead.
+
+The compiler path assumes the llvm-mingw installation location established in Lesson 08. Adjust it if you installed llvm-mingw elsewhere.
 
 The commands use these options:
 
 | Option | Purpose |
 |---|---|
-| `-S .` | Identifies the current directory as the source directory |
-| `-B build` | Uses `build` as the build directory |
-| `-G Ninja` | Selects Ninja as the build system |
-| `-DCMAKE_C_COMPILER=clang` | Tells CMake to use Clang as the C compiler |
-| `cmake --build build` | Builds the configured project |
+| `-S .` | Identifies the current directory as the source directory. |
+| `-B build` | Uses `build` as the build directory. |
+| `-G Ninja` | Selects Ninja as the build system. |
+| `-DCMAKE_C_COMPILER=...` | Selects the C compiler. |
+| `-DCMAKE_BUILD_TYPE=Debug` | Selects the Debug build configuration for Ninja. |
+| `cmake --build build` | Builds the configured project. |
 
 If Ninja is not installed, omit `-G Ninja` and let CMake select an available generator.
 
-If CMake cannot find Clang, verify that your compiler is available through `PATH` before configuring the project.
+CMake stores configuration details in the build directory. If you need to change the compiler or generator after the first configuration, use a fresh build directory rather than trying to reuse the existing configuration.
 
-CMake stores configuration details in the build directory. If you need to change the compiler or generator after the first configuration, use a fresh build directory.
-
-### Run the tests
+### Run the Tests
 
 After the build succeeds, run:
 
@@ -448,7 +552,7 @@ You should see a summary similar to:
 
 The exact output and execution time depend on your environment.
 
-### Run selected tests
+### Run Selected Tests
 
 You do not always need to run the entire test suite. CTest provides options for selecting tests and inspecting their output.
 
@@ -466,7 +570,7 @@ ctest --test-dir build -V
 
 A successful test run means the registered checks passed. It does not prove that every possible input or behavior is correct.
 
-## Understand test coverage
+## Understand Test Coverage
 
 **Test coverage** describes which parts of a program are exercised by a test suite.
 
@@ -482,9 +586,11 @@ For example, a test suite might call every function but never check whether thos
 
 Focus on meaningful test cases rather than trying to achieve a coverage percentage without considering what the tests verify.
 
-## Review compiler diagnostics
+## Review Compiler Diagnostics
 
-Testing should include reviewing compiler warnings. Continue compiling with warnings enabled:
+Testing should include reviewing compiler warnings.
+
+Continue compiling with warnings enabled:
 
 ```bash
 clang -std=c17 -Wall -Wextra -Wpedantic main.c convert.c -o converter
@@ -494,7 +600,7 @@ Warnings can identify suspicious code and potential defects. Investigate them in
 
 Some compilers also support **sanitizers**, which can detect certain runtime problems, such as memory errors and some forms of undefined behavior. You will explore these tools in later modules when you study memory and debugging.
 
-## Common mistakes
+## Common Mistakes
 
 - Testing only normal inputs and ignoring boundary or invalid values.
 - Running code without checking its result.
@@ -505,6 +611,7 @@ Some compilers also support **sanitizers**, which can detect certain runtime pro
 - Treating high test coverage as proof that a program is correct.
 - Installing an outdated CMake version without checking its version.
 - Changing the compiler or generator in an existing CMake build directory instead of configuring a fresh one.
+- Assuming that selecting a compiler executable automatically selects the correct Windows target and runtime.
 
 ## Exercises
 
@@ -528,6 +635,8 @@ Some compilers also support **sanitizers**, which can detect certain runtime pro
 8. What does `WILL_FAIL TRUE` mean for a registered CTest?
 9. Does high test coverage guarantee that a program is correct? Explain.
 10. Why should you check the installed CMake version before configuring a project?
+11. Why should compiler warning options be attached to individual CMake targets?
+12. Why must the Windows compiler target match the intended architecture and runtime?
 
 ## Further Reading
 
@@ -535,11 +644,12 @@ Some compilers also support **sanitizers**, which can detect certain runtime pro
 - [CMake: Testing and CTest](https://cmake.org/cmake/help/latest/guide/tutorial/Testing%20and%20CTest.html)
 - [CTest documentation](https://cmake.org/cmake/help/latest/manual/ctest.1.html)
 - [CMake: add_test](https://cmake.org/cmake/help/latest/command/add_test.html)
+- [CMake: target_compile_options](https://cmake.org/cmake/help/latest/command/target_compile_options.html)
 - [Ninja build system](https://ninja-build.org/)
 - [Clang Users Manual](https://clang.llvm.org/docs/UsersManual.html)
 
 ## Module Completion
 
-You have completed the C Fundamentals module. You should now be able to plan a solution, write and organize a C program, compile it, validate its input, and test its behavior.
+You have completed the C Fundamentals learning materials. You should now be able to plan a solution, write and organize a C program, compile it, validate its input, and test its behavior.
 
-Complete the Unit Converter project and review the [module assessment criteria](../README.md#assessment-and-completion) before moving on.
+The Unit Converter is the practical assessment project for this module. Complete the project and review the [module assessment criteria](../README.md#assessment-and-completion) before considering the assessment complete.

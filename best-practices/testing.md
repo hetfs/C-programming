@@ -1,6 +1,6 @@
 # Testing and Verification
 
-Testing checks whether a program behaves as expected and catches defects before they grow. A program that compiles is not necessarily correct. Testing belongs in the development process, not only at the end.
+Testing checks whether a program behaves as expected and helps identify defects before they grow. A program that compiles successfully is not necessarily correct. Testing belongs in the development process, not only at the end.
 
 ## 1. Test Expected Behavior
 
@@ -27,18 +27,25 @@ Also consider empty input, missing files, unavailable resources, and unexpected 
 
 ## 3. Unit Testing
 
-Unit tests verify individual functions or small components in isolation.
+Unit tests verify individual functions or small components independently. For example, a temperature conversion function can be tested with a known input and expected result.
 
 ```c
 double result = convert_celsius_to_fahrenheit(0.0);
+double expected = 32.0;
+double tolerance = 0.000001;
+double difference = result - expected;
 
-if (result != 32.0) {
+if (difference < 0.0) {
+    difference = -difference;
+}
+
+if (difference > tolerance) {
     fprintf(stderr, "Temperature conversion test failed.\n");
     return 1;
 }
 ```
 
-For floating-point calculations, compare with an appropriate tolerance rather than exact equality.
+For floating-point calculations, compare results using an appropriate tolerance rather than exact equality. Choose the tolerance based on the expected precision and scale of the calculation.
 
 ## 4. Integration Testing
 
@@ -52,17 +59,17 @@ Integration tests verify that multiple components work together. For a file-proc
 
 ## 5. Test Coverage
 
-Coverage describes which parts of a program are exercised by tests:
+Coverage describes which parts of a program are exercised by tests. Common forms include:
 
 - **Statement coverage:** which executable statements ran
 - **Branch coverage:** which decision outcomes were exercised
 - **Function coverage:** which functions were called
 
-High coverage does not guarantee correctness. Tests must also verify that results are meaningful.
+High coverage does not guarantee correctness. Tests must also verify that results are meaningful and that important failure conditions are handled.
 
 ## 6. Automate Tests
 
-Automated tests can be run repeatedly and consistently. The course uses CTest with CMake.
+Automated tests can be run repeatedly and consistently. The course uses CTest with CMake to organize and execute project tests.
 
 ```bash
 cmake -S . -B build
@@ -70,7 +77,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-CTest runs the tests registered in the project's CMake configuration.
+CTest runs the tests registered in the project's CMake configuration. It does not automatically create tests or guarantee that every program behavior is covered.
 
 ## 7. Verify Compiler Diagnostics
 
@@ -80,7 +87,9 @@ Compile with warnings enabled and investigate them:
 clang -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -c main.c
 ```
 
-Warnings are useful signals, but their absence does not prove correctness. Where supported, sanitizers help detect memory errors and undefined behavior during testing.
+Warnings are useful signals, but their absence does not prove correctness. Understand each warning and correct the underlying issue rather than suppressing diagnostics without justification.
+
+Where supported, sanitizers can help detect memory errors and certain forms of undefined behavior during testing.
 
 ## 8. Test Failure Conditions
 
@@ -92,7 +101,7 @@ Do not test only successful execution. Verify how the program responds when:
 - Required arguments are missing
 - An operation cannot be completed
 
-A reliable program should fail in a controlled, understandable way.
+A reliable program should fail in a controlled and understandable way.
 
 ## 9. Testing Checklist
 
@@ -101,7 +110,8 @@ Before submitting a project:
 - Test normal, boundary, and invalid inputs
 - Verify expected outputs and error handling
 - Run automated tests
-- Review compiler warnings and relevant sanitizer findings
+- Review compiler warnings
+- Investigate relevant sanitizer findings
 - Confirm that tests can be repeated
 
 ## Further Reading

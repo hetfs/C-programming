@@ -2,37 +2,40 @@
 
 Learn what each part of your first program does.
 
-## Learning objectives
+## Learning Objectives
 
 By the end of this lesson, you should be able to:
 
 - Identify the main parts of a C program.
-- Explain `#include`, `main`, and `return 0`.
+- Explain `#include` and `main`.
 - Recognize statements, blocks, and comments.
+- Explain how a program reports its exit status.
 
 ## Prerequisites
 
-Complete [your first C program](09-first-program.md).
+Complete [Your First C Program](09-first-program.md).
 
-## The program
+## The Program
 
 ```c
-#include <stdio.h> // Declares input and output functions
+#include <stdio.h>
 
-int main(void) // Execution starts here
-{ // Start of the function body
+int main(void)
+{
     printf("Hello, World!\n");
-    return 0; // Report success
-} // End of the function body
+    return 0;
+}
 ```
 
-## Header files
+## Include Directives
 
-`#include <stdio.h>` is a preprocessor directive. Before compilation proper, it inserts the contents of the standard input/output header, which declares functions such as `printf`, `scanf`, and `fopen`.
+`#include <stdio.h>` is a preprocessor directive. It makes declarations from the standard input/output header available, including the declaration of `printf`.
 
-## The main function
+The compiler needs a function's declaration to check how you call it.
 
-`main` is where a hosted C program (one running under an operating system) starts.
+## The Main Function
+
+In a hosted C program — one running under an operating system — execution begins at `main`.
 
 | Part | Meaning |
 |---|---|
@@ -40,13 +43,13 @@ int main(void) // Execution starts here
 | `main` | The function's name |
 | `void` | It takes no parameters |
 
-`return 0;` tells the operating system the program succeeded. If execution reaches the end of `main` without a `return`, the result is also 0. This course writes it explicitly.
+The braces `{ }` mark the beginning and end of the function body.
 
-## Statements and blocks
+## Statements and Blocks
 
-A statement is an instruction, such as a call to `printf`. Simple statements end with a semicolon (`;`). Directives such as `#include` do not.
+A statement is an instruction, such as a call to `printf`. Simple statements end with a semicolon (`;`); preprocessor directives such as `#include` do not.
 
-Braces `{ }` group statements into a block:
+Braces group statements into a **block**, used in functions and control structures:
 
 ```c
 {
@@ -55,37 +58,68 @@ Braces `{ }` group statements into a block:
 }
 ```
 
-## Comments
+## Return Statement and Exit Status
 
-The compiler ignores comments.
+`return` ends a function and provides its result. In `main`, returning `0` indicates successful termination. You can also use `EXIT_SUCCESS` and `EXIT_FAILURE`, defined in `<stdlib.h>`, for portable termination.
 
 ```c
-// A single-line comment
+#include <stdlib.h>
+
+int main(void)
+{
+    return EXIT_FAILURE;
+}
+```
+
+Scripts and other programs can read a program's exit status to determine whether it succeeded. After running the program, inspect the status immediately:
+
+**Linux and macOS:**
+
+```bash
+echo $?
+```
+
+**Windows (PowerShell 7):**
+
+```powershell
+$LASTEXITCODE
+```
+
+A zero status indicates success; a nonzero status generally indicates failure.
+
+## Comments
+
+Comments explain parts of your source code. The compiler does not treat them as executable statements.
+
+```c
+// A single-line comment.
 
 /*
  * A multi-line comment.
+ * It can span several lines.
  */
 ```
 
-Use comments to explain *why* when the code doesn't make it clear. The comments in the program above explain syntax for learning; avoid such obvious ones in real code.
+Use comments to explain decisions and non-obvious behavior, not to repeat what the code already makes clear.
 
 ## Exercises
 
-1. Add a multi-line comment describing the program's purpose.
-2. Remove the closing brace, compile, and explain the error. Then restore it.
-3. Change `return 0;` to `return 3;` and run the program. Print its exit status with `echo $?` (Linux, macOS) or `$LASTEXITCODE` (PowerShell).
+1. Add a multi-line comment describing the purpose of `hello.c`.
+2. Remove the closing brace of `main`, compile, and read the error. Restore the brace afterward.
+3. Include `<stdlib.h>`, change `return 0;` to `return EXIT_FAILURE;`, compile and run the program, then inspect its exit status.
 
 ## Knowledge Check
 
-1. Where does execution begin in a hosted C program?
-2. What do braces group?
-3. What does returning a nonzero value from `main` usually indicate?
+1. What does `#include <stdio.h>` do?
+2. Where does execution begin in a hosted C program?
+3. What does `return 0;` from `main` indicate?
+4. How can another program determine whether your program succeeded?
 
 ## Further Reading
 
-- [C reference](https://en.cppreference.com/w/c)
-- [Input/output library](https://en.cppreference.com/w/c/io)
+- [C Language Reference](https://en.cppreference.com/w/c)
+- [C Input/Output Library](https://en.cppreference.com/w/c/io)
 
 ## Next Lesson
 
-Variables and data types.
+[Variables, Data Types, and Operators](11-variables.md) (planned).

@@ -1,4 +1,4 @@
-# Module 02: Memory, Strings, Files, and Debugging
+# Memory, Strings, Files, and Debugging
 
 Manage memory and file errors safely in portable C17.
 
@@ -23,7 +23,7 @@ By the end of this module, you should be able to:
 
 ## Lessons
 
-| # | Lesson | 
+| # | Lesson |
 |---|---|
 | 01 | [Pointers and Addresses](01-pointers.md) |
 | 02 | [Arrays and Bounds](02-arrays.md) |
@@ -42,11 +42,11 @@ By the end of this module, you should be able to:
 
 This module builds on the Clang, CMake, Ninja, and CTest toolchain introduced in Module 01.
 
-- **LLDB:** Used for interactive debugging. Lesson 08 covers installation and verification, including the `lldb` package on Linux.
-- **AddressSanitizer:** Introduced in Lesson 01 to detect memory access errors.
-- **UndefinedBehaviorSanitizer:** Introduced in Lesson 01 to detect supported forms of undefined behavior.
+- **LLDB:** Used for interactive debugging. Lesson 08 covers installation, verification, breakpoints, stepping through code, and inspecting program state. Linux installation instructions include the `lldb` package.
+- **AddressSanitizer:** Introduced in Lesson 01 to detect many memory access errors.
+- **UndefinedBehaviorSanitizer:** Introduced in Lesson 01 to detect selected forms of undefined behavior.
 
-Sanitizer availability depends on the compiler and target platform. Lessons will identify the relevant requirements and commands.
+Sanitizer compiler and runtime requirements differ across toolchains. Consult the [Sanitizer Support and Usage guide](../best-practices/sanitizers.md) for platform support, compiler commands, CMake integration, and troubleshooting.
 
 ## Assessment
 

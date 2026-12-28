@@ -16,6 +16,7 @@ By completing this course, learners will be able to:
 - Apply secure and defensive coding practices.
 - Build, test, and verify portable software.
 - Understand the evolution of C and apply modern language features appropriately.
+- Use appropriate development tools and engineering practices throughout the software development process.
 
 ## Prerequisites
 
@@ -29,11 +30,13 @@ The course uses Clang-based toolchains across its supported platforms.
 
 | Platform | Compiler |
 |---|---|
-| Linux | Clang with C development headers |
+| Linux | Clang with the required C development headers and libraries |
 | macOS | Apple Clang via Xcode Command Line Tools |
 | Windows | [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) |
 
-On Windows, ensure the llvm-mingw `bin` directory is included in your `PATH`.
+On Windows, ensure the llvm-mingw `bin` directory is included in your `PATH`. The selected compiler must target the intended Windows architecture and runtime.
+
+You may use your preferred code editor, terminal emulator, shell, font, and theme. No particular editor or IDE is required.
 
 ### Build and Testing Tools
 
@@ -41,40 +44,47 @@ The course introduces these tools as projects become more complex:
 
 | Tool | Responsibility |
 |---|---|
-| [CMake](https://cmake.org/) | Configures projects and generates build files. |
+| [CMake](https://cmake.org/) | Configures projects and generates build instructions. |
 | [Ninja](https://ninja-build.org/) | Executes generated build instructions. |
-| CTest | Runs registered tests and reports their results. It is included with CMake. |
+| CTest | Runs registered tests and reports their results. It is distributed with CMake. |
 
-The course requires **CMake 3.21 or newer** for the automated build and testing exercises.
+The course requires **CMake 3.21 or newer** for its automated build and testing exercises. Use a current stable Ninja release.
 
-You do not need to install every tool before beginning. Module 01 starts with direct Clang compiler commands and introduces CMake, Ninja, and CTest when they become relevant.
+You do not need to install every tool before beginning. Module 01 starts with direct Clang compiler commands and introduces CMake, Ninja, and CTest in Lesson 16.
+
+For the complete build-system policy, see [CMake Usage Plan](best-practices/build-system.md).
 
 ### C Language Standards
 
 The course uses **ISO C17** as its primary teaching baseline for Modules 01–04. Compiler extensions are disabled in these modules to encourage portable, standards-compliant programming.
 
-C23 is introduced progressively throughout the curriculum. Relevant features are explained when learners have the background to understand them. Examples that require C23 will be identified, and compiler support requirements will be documented.
+C23 is introduced progressively throughout the curriculum. Relevant features are explained when learners have the background to understand them. Examples requiring C23 must identify the standard requirement and document relevant compiler support.
 
 The guiding principle is:
 
 **Learn C17 thoroughly. Understand modern C. Build with C23 where appropriate.**
 
-See [C23 integration plans](docs/C23-plans.md) for the planned approach.
+See [C Language Standards](best-practices/c-language-standards.md) for the course's standards policy.
 
 ## Building and Testing Projects
 
-This repository primarily contains course materials, examples, exercises, and project instructions. It is not a single application with one root-level build configuration.
+This repository primarily contains course materials, examples, exercises, and project instructions. It is not a single application with a root-level build configuration.
 
-Each practical project provides its own source files and build instructions.
+Each practical project has its own build configuration. Learners create and organize project files as they progress through the lessons. A project's `CMakeLists.txt` belongs in that project's directory, not at the root of this course repository.
 
-For example, in Module 01, you will:
+### Module 01 Build Workflow
 
-1. Begin by compiling the Unit Converter directly with Clang.
+The Unit Converter assessment project introduces the build process progressively.
+
+You will:
+
+1. Compile the initial program directly with Clang.
 2. Organize the application into header and source files.
-3. Write unit and integration tests.
-4. Create a project-level `CMakeLists.txt`.
-5. Configure the project with CMake and Ninja.
-6. Run registered tests with CTest.
+3. Handle command-line arguments and validate input.
+4. Write unit and integration tests.
+5. Create a project-level `CMakeLists.txt`.
+6. Configure the project with CMake and Ninja.
+7. Run registered tests with CTest.
 
 After creating the Unit Converter project and its CMake configuration, run these commands from the project directory:
 
@@ -88,15 +98,15 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-The compiler must be available through `PATH` or explicitly configured. On Windows, use the appropriate llvm-mingw compiler and ensure its target configuration is compatible.
+The compiler must be available through `PATH` or explicitly configured. On Windows, select the appropriate llvm-mingw compiler and ensure its target configuration is correct. Specifying a compiler executable alone does not guarantee the intended target configuration.
 
-CTest runs tests registered by the project. A successful build does not automatically mean that tests exist or that the application is correct.
+CTest runs only the tests registered by the project. A successful build does not automatically mean that tests exist or that the application is correct.
 
-Build and testing instructions will be provided alongside each practical project.
+Project-specific build and testing instructions are introduced alongside the relevant lessons.
 
 ## Curriculum
 
-The course begins with an introductory unit and continues through six progressive modules. Each module contains learning materials, practical examples, exercises, and an assessment project.
+The course begins with an introductory unit and continues through six progressive core modules. Each module contains learning materials, practical examples, exercises, and an assessment project.
 
 ### Introductory Unit
 
@@ -139,7 +149,7 @@ The course is complete when all six core modules, including the capstone, satisf
 
 The course follows these engineering principles:
 
-- Use ISO C17 without compiler extensions in Modules 01–04.
+- Use ISO C17 without compiler extensions as the primary baseline for Modules 01–04.
 - Introduce C23 features progressively where they provide educational or practical value.
 - Validate input and handle errors explicitly.
 - Release dynamically allocated memory and other acquired resources appropriately.
@@ -152,6 +162,9 @@ The course follows these engineering principles:
 - Test normal operation, boundary conditions, and failure scenarios.
 - Verify portability on the operating systems declared for each project.
 - Distinguish standard C functionality from compiler extensions and operating-system-specific interfaces.
+- Document design decisions, implementation limitations, and project requirements.
+
+Detailed guidance is maintained in the [Best Practices](best-practices/README.md) directory.
 
 ## Platform Support
 
@@ -163,7 +176,23 @@ Modules 01–04 target:
 
 Modules 05–06 may require additional platform-specific capabilities, libraries, or development tools.
 
-Their supported platforms, dependencies, and limitations will be documented as their projects are developed.
+Their supported platforms, dependencies, and limitations will be documented as their projects are developed. Platform support must be verified through actual builds and tests rather than assumed from a successful CMake configuration.
+
+## Course Resources
+
+The repository includes additional engineering references to support learners as they progress through the curriculum.
+
+| Resource | Purpose |
+|---|---|
+| [C Language Standards](best-practices/c-language-standards.md) | Defines the course's C17 baseline and progressive C23 adoption policy. |
+| [Build System](best-practices/build-system.md) | Explains how CMake, Ninja, and CTest are used throughout the course. |
+| [Coding Style](best-practices/coding-style.md) | Defines code formatting, naming, and organization conventions. |
+| [Portability](best-practices/portability.md) | Provides guidance for writing portable C programs. |
+| [Secure Coding](best-practices/secure-coding.md) | Covers defensive programming and common security risks. |
+| [Testing](best-practices/testing.md) | Describes test design and verification practices. |
+| [Third-Party Libraries and Frameworks](docs/third-party-libraries-and-frameworks.md) | Introduces external C libraries, frameworks, and dependency considerations. |
+
+These references complement the lessons. Learners should apply each practice as it becomes relevant to the concepts and projects being studied.
 
 ## Course Status
 
@@ -172,12 +201,12 @@ Their supported platforms, dependencies, and limitations will be documented as t
 | Six-module curriculum | Established |
 | Introductory history unit | Available |
 | C17 language baseline | Established |
-| C23 integration plan | Documented |
+| C23 integration policy | Documented |
 | Core development toolchain | Established |
-| Module 01 learning materials | In progress |
+| Module 01 learning materials | Available |
 | Unit Converter assessment project | In progress |
 | Automated build and testing guidance | Documented in Module 01 |
-| Continuous integration verification | In progress |
+| Continuous integration verification | Planned |
 | Static analysis integration | Planned |
 | Modules 02–06 | Planned |
 

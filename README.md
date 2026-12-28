@@ -116,14 +116,14 @@ The course begins with an introductory unit and continues through six progressiv
 
 ### Core Modules
 
-| Module | Topic | Learning Outcome | Assessment Project | Status |
+| Module | Topic | Learning Outcome | Learning Materials | Assessment Project |
 |---|---|---|---|---|
-| 01 | [C Fundamentals](module-01/index.md) | Understand programming fundamentals and write validated, function-based C programs. | Unit Converter | In progress |
-| 02 | Memory, Strings, Files, and Debugging | Manage memory, work with strings and files, and investigate program defects. | File Processor | Planned |
-| 03 | Structures and Modular Design | Design structured, maintainable, multi-file applications using appropriate C data types and interfaces. | Record Manager | Planned |
-| 04 | Data Structures and Algorithms | Implement, evaluate, and justify data structure and algorithm choices. | Search Index | Planned |
-| 05 | Concurrency, IPC, and Networking | Work with concurrency, inter-process communication, networking, and operating-system interfaces. | Multithreaded Server | Planned |
-| 06 | Embedded Systems, Security, and Performance | Build, measure, secure, and optimize software for systems-level requirements. | Capstone | Planned |
+| 01 | [C Fundamentals](module-01/index.md) | Understand programming fundamentals and write validated, function-based C programs. | Available | In progress |
+| 02 | Memory, Strings, Files, and Debugging | Manage memory, work with strings and files, and investigate program defects. | Planned | Planned |
+| 03 | Structures and Modular Design | Design structured, maintainable, multi-file applications using appropriate C data types and interfaces. | Planned | Planned |
+| 04 | Data Structures and Algorithms | Implement, evaluate, and justify data structure and algorithm choices. | Planned | Planned |
+| 05 | Concurrency, IPC, and Networking | Work with concurrency, inter-process communication, networking, and operating-system interfaces. | Planned | Planned |
+| 06 | Embedded Systems, Security, and Performance | Build, measure, secure, and optimize software for systems-level requirements. | Planned | Planned |
 
 The introductory unit provides historical context before the core modules. It is not counted as one of the six core modules.
 
@@ -209,6 +209,29 @@ These references complement the lessons. Learners should apply each practice as 
 | Continuous integration verification | Planned |
 | Static analysis integration | Planned |
 | Modules 02–06 | Planned |
+
+## To Complete
+
+The Module 01 learning materials are available. The remaining work is to complete and verify the Unit Converter assessment project.
+
+### Unit Converter Assessment
+
+- [ ] Create the complete project directory and organize its source, header, and test files.
+- [ ] Implement the required temperature conversion functionality.
+- [ ] Complete command-line argument handling and input validation.
+- [ ] Handle unsupported conversions, invalid numbers, and absolute-zero boundaries.
+- [ ] Implement clear error messages and appropriate exit statuses.
+- [ ] Add unit tests for the conversion functions.
+- [ ] Add integration tests for normal, boundary, invalid, and failure cases.
+- [ ] Complete the project-level `CMakeLists.txt` configuration.
+- [ ] Build the application with CMake and Ninja.
+- [ ] Run the registered tests with CTest and resolve failures.
+- [ ] Verify compiler warnings and address relevant diagnostics.
+- [ ] Build and test on Linux, macOS, and Windows.
+- [ ] Document project setup, build commands, usage, and test instructions.
+- [ ] Review the project against the [assessment criteria](#assessment-and-completion).
+
+The assessment project should be marked **Available** only after its implementation, tests, documentation, and supported-platform verification are complete.
 
 ## Outstanding Decisions
 

@@ -73,29 +73,32 @@ A Unit Converter should be tested with normal values, boundary values, invalid i
 
 ## 7. How the Tools Work Together
 
-```text
-Terminal Emulator
-        ↓
-      Shell
-        ↓
-   +----+----+
-   |         |
- Editor   Commands
-   |
-C Source Files
-   ↓
- Compiler
-   ↓
-Object Files
-   ↓
-  Linker
-   ↓
-Executable Program
-   ↓
-Run and Test
-   ↓
-Debug and Improve
-```
+             Development Environment
+
+       +----------------------------+
+       |         Code Editor        |
+       |    Create and modify files |
+       +-------------+--------------+
+                     |
+                     v
+                Source Files
+                     |
+                     v
+       +----------------------------+
+       |       Terminal + Shell     |
+       +-------------+--------------+
+                     |
+                     v
+             Compiler and Linker
+                     |
+                     v
+                 Executable
+                     |
+                     v
+              Run and Test
+                     |
+                     v
+               Debug and Improve
 
 For larger projects, build systems automate compiler and linker commands, and testing tools automate test execution.
 

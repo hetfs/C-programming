@@ -82,7 +82,7 @@ Student: 1
 - Names are case-sensitive: `age` and `Age` differ.
 - Avoid leading underscores, as many such names are reserved.
 
-Use descriptive `snake_case` names, such as `student_age`. See the [coding style](../../docs/coding-style.md).
+Use descriptive `snake_case` names, such as `student_age`. See the [coding style](../../best-practices/coding-style.md).
 
 ## Arithmetic operators
 

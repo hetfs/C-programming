@@ -17,13 +17,13 @@ By the end of this lesson, you should be able to:
 
 ## 1. What Is Programming?
 
-Programming is the process of writing instructions that tell a computer how to perform a task. Computers can perform many operations, but they need instructions to know what to do.
+Programming is the process of writing instructions that tell a computer how to perform a task. Computers can perform many operations, but they need instructions to determine what to do.
 
-Programming is more than writing code. It involves understanding the problem, deciding how to solve it, writing instructions, and checking the results.
+Programming involves more than writing code. It requires understanding a problem, planning a solution, expressing that solution as instructions, and checking whether the results meet the expected requirements.
 
 ## 2. What Is a Computer Program?
 
-A computer program is a collection of instructions that a computer can execute to perform a task. Programs can be simple or complex.
+A computer program is a set of instructions that a computer can execute to perform a task. Programs can be simple or complex, depending on what they are designed to do.
 
 | Program | What it does |
 |---|---|
@@ -42,7 +42,7 @@ Many programs follow a simple pattern:
 **Input → Processing → Output**
 
 - **Input:** Information provided to a program.
-- **Processing:** Operations performed on that information.
+- **Processing:** Operations performed on the input.
 - **Output:** The result produced by the program.
 
 Example: a program that adds two numbers.
@@ -55,35 +55,37 @@ More advanced programs can also store information, make decisions, repeat operat
 
 ## 4. What Makes a Good Program?
 
-A program should do more than simply run. It should also be reliable and understandable.
+A program should do more than simply run. It should produce correct results, handle expected situations, and remain understandable.
 
 Good programs aim for:
 
 - **Correctness:** produces the expected results.
-- **Readability:** uses clear instructions other programmers can understand.
+- **Readability:** uses clear instructions and organization that other programmers can understand.
 - **Efficiency:** uses computing resources appropriately.
-- **Maintainability:** can be updated without unnecessary difficulty.
+- **Maintainability:** can be updated or improved without unnecessary difficulty.
 - **Reliability:** behaves consistently under expected conditions.
+
+These qualities help make programs useful, easier to maintain, and dependable.
 
 ## 5. How Do Programmers Develop Programs?
 
-Writing a program is a process:
+Developing a program involves several stages:
 
 **Understand the Problem → Plan a Solution → Write the Program → Run and Test → Improve the Program**
 
-1. **Understand the problem:** identify what needs to be solved.
-2. **Plan a solution:** decide how the program should work.
-3. **Write the program:** express the solution in a programming language.
-4. **Run and test:** check whether the program behaves as expected.
-5. **Improve the program:** correct problems and make useful improvements.
+1. **Understand the problem:** identify what needs to be solved and what the expected result should be.
+2. **Plan a solution:** decide how the program should work and identify the steps needed.
+3. **Write the program:** express the solution using a programming language.
+4. **Run and test:** execute the program and check whether it behaves as expected.
+5. **Improve the program:** correct problems, refine the solution, and make useful improvements.
 
-This process helps programmers avoid unnecessary work and produce better software.
+Program development is often an iterative process. Testing may reveal problems that require changes to the solution or the code. Programmers repeat these stages until the program meets its requirements.
 
 ## Key takeaways
 
 - Programming means creating instructions that tell computers how to perform tasks.
-- A program is a collection of instructions designed to accomplish a task.
-- Programs receive input, process information, and produce output.
+- A computer program is a set of instructions designed to accomplish a task.
+- Many programs receive input, process information, and produce output.
 - Good programs should be correct, readable, efficient, maintainable, and reliable.
 - Programming involves understanding, planning, implementing, testing, and improving solutions.
 
@@ -110,4 +112,4 @@ Think about a calculator that adds two numbers. Identify the information entered
 
 ## Next Lesson
 
-In the next lesson, you will explore **Problem-Solving and Computational Thinking**. You will learn how to understand problems, identify what needs to be solved, and break larger tasks into smaller, manageable parts before writing code.
+In the next lesson, you will explore **[Problem-Solving and Computational Thinking](02-problem-solving.md)**. You will learn how to understand problems, identify what needs to be solved, and break larger tasks into smaller, manageable parts before writing code.

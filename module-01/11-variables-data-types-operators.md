@@ -96,7 +96,7 @@ Use descriptive `snake_case` names, such as `student_age`. See the [coding style
 
 Integer division discards the fraction: `7 / 2` is `3`. If either operand is floating-point, the result is too: `7.0 / 2` is `3.5`. `%` works only with integers.
 
-Integer division or remainder by zero and signed integer overflow are undefined behavior. See [avoid undefined behavior](../../docs/secure-coding.md#avoid-undefined-behavior).
+For more information, see [Avoid Undefined Behavior](../../../best-practices/secure-coding.md#5-avoid-undefined-behavior).
 
 ## Assignment operators
 

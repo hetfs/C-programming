@@ -1,90 +1,107 @@
-# C Coding Style
+# Secure Coding and Defensive Programming
 
-Conventions for all lesson examples, exercises, and projects. These are course rules, not requirements of the C standard.
+Secure coding means handling data and resources safely to reduce defects and vulnerabilities. Defensive programming anticipates invalid input, unexpected conditions, and failures. These practices matter even in small programs.
 
-## Principles
+## 1. Validate Input
 
-Correctness comes first. Write clear, portable, standard C without unnecessary complexity.
-
-## Naming
-
-| Identifier | Convention | Example |
-|---|---|---|
-| Variables, functions | `snake_case` | `total_students` |
-| Structure tags | `snake_case` | `student_record` |
-| Macros, enumeration constants | `UPPER_SNAKE_CASE` | `MAX_BUFFER_SIZE` |
-| Source and header files | `snake_case` | `unit_converter.c` |
-| Test files | `test_` prefix | `test_temperature.c` |
-
-Use descriptive names. `i` and `j` are fine for simple loop counters.
-
-## Formatting
-
-- Indent with four spaces, not tabs.
-- Put spaces around binary operators and after commas.
-- Separate logical sections with blank lines.
-- Use K&R braces: a function's opening brace goes on its own line; control statements keep theirs on the same line.
-- Brace every control statement, even with one statement.
-
-```c
-int absolute_value(int value)
-{
-    if (value < 0) {
-        return -value;
-    }
-    return value;
-}
-```
-
-The example assumes `value` is not `INT_MIN`.
-
-## Variables and Constants
-
-- Declare variables near first use and initialize them before reading.
-- Use `const` for objects that must not be modified.
-- Use macros when a preprocessor constant is needed; they are not the same as `const` objects.
-- Avoid global variables.
-
-## Functions
-
-- Give each function one clear responsibility.
-- Pass input as parameters and return results.
-- Split programs into source files as they grow.
-- Avoid deep nesting, clever expressions, and unnecessary macros.
-- Optimize only after the code is correct and measured.
-
-## Comments
-
-Explain intent and non-obvious decisions, not what the code already says. Use `//` for short comments and `/* ... */` for longer ones.
-
-## Error Handling
-
-Check every result that can report failure: input, files, and memory allocation. Release acquired resources.
+Never assume input is valid. Check that it has the expected format, falls within acceptable limits, does not exceed available storage, and can be processed safely.
 
 ```c
 int age;
 
 if (scanf("%d", &age) != 1) {
-    fprintf(stderr, "Invalid input.\n");
+    fprintf(stderr, "Invalid age.\n");
     return 1;
 }
 ```
 
-`scanf` does not safely handle out-of-range numbers. Where range matters, read text and convert it with `strtol`.
+`scanf` does not safely handle out-of-range numbers. For robust input handling, read a line with `fgets` and validate it before converting.
 
-## Automatic Formatting
+## 2. Check Array and Buffer Bounds
 
-Use [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html) with the repository's `.clang-format` file (planned).
+Accessing memory outside an object's valid bounds causes undefined behavior and can create security vulnerabilities.
 
-```bash
-clang-format -i path/to/file.c
+```c
+if (index >= 0 && index < array_size) {
+    printf("%d\n", values[index]);
+}
 ```
 
-Formatting does not replace review.
+Always verify indexes before accessing arrays, and never assume input will fit into a fixed-size buffer.
 
-## References
+## 3. Manage Memory Safely
 
-- [ClangFormat style options](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)
+- Check whether allocation succeeds.
+- Access only valid allocated memory.
+- Do not use memory after it is released.
+- Release memory when it is no longer needed.
+- Never free the same allocation twice.
+
+```c
+int *values = malloc(10 * sizeof *values);
+
+if (values == NULL) {
+    fprintf(stderr, "Memory allocation failed.\n");
+    return 1;
+}
+
+/* Use the allocated memory. */
+
+free(values);
+values = NULL;
+```
+
+Memory ownership and lifetime become especially important with pointers and dynamic allocation.
+
+## 4. Handle Errors Explicitly
+
+Functions can fail. Check their return values and respond appropriately.
+
+```c
+FILE *file = fopen("data.txt", "r");
+
+if (file == NULL) {
+    perror("Unable to open file");
+    return 1;
+}
+```
+
+Do not continue operating on resources that were not successfully acquired. Provide useful error messages without exposing sensitive information.
+
+## 5. Avoid Undefined Behavior
+
+Undefined behavior means the C standard places no requirements on what happens. Common causes include:
+
+- Accessing an array outside its bounds
+- Dereferencing an invalid pointer
+- Reading an uninitialized variable
+- Integer division by zero
+- Accessing an object outside its lifetime
+
+## 6. Use Safe Arithmetic
+
+Signed integer overflow is undefined behavior in C. Check values before performing operations that could overflow or produce invalid results. Do not assume a calculation is safe just because its inputs are valid individually.
+
+## 7. Apply the Principle of Least Privilege
+
+Request only the permissions and resources the program needs. Avoid unnecessary access to files, directories, processes, and system resources. Use appropriate file permissions and validate file paths according to the application's requirements.
+
+## 8. Security Review Checklist
+
+Before considering a program complete, ask:
+
+- Are all external inputs validated?
+- Are array and buffer accesses within bounds?
+- Are pointers valid before use?
+- Are memory allocations checked?
+- Are resources released correctly?
+- Are errors handled explicitly?
+- Can arithmetic operations overflow?
+- Does the program avoid undefined behavior?
+- Does it request only necessary permissions?
+
+## Further Reading
+
 - [SEI CERT C Coding Standard](https://wiki.sei.cmu.edu/confluence/display/c)
-- [ISO/IEC 9899:2018 (C17)](https://www.iso.org/standard/74528.html)
-- *The C Programming Language*, Kernighan and Ritchie
+- [CWE: Common Weakness Enumeration](https://cwe.mitre.org/)
+- [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)

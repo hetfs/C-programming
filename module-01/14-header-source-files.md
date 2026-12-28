@@ -14,13 +14,13 @@ By the end of this lesson, you should be able to:
 ## Prerequisites
 
 - [Understanding a C program](10-program-structure.md)
-- [Functions, scope, and recursion](13-functions-scope-recursion.md)
+- [Functions, Scope, and Recursion](13-functions.md)
 
 ## Why separate files?
 
 Large single-file programs are hard to maintain. Headers hold the **declarations** other files need; source files hold the **definitions**.
 
-In your `c-learning` folder, create this structure:
+Inside your `c-learning` folder, create this structure:
 
 ```text
 unit-converter/
@@ -41,7 +41,11 @@ double fahrenheit_to_celsius(double fahrenheit);
 #endif
 ```
 
-The `#ifndef`, `#define`, and `#endif` lines form an **include guard**. It skips the contents if the header is included again in the same **translation unit** — one `.c` file together with everything it includes. Give each guard macro a distinct name.
+The `#ifndef`, `#define`, and `#endif` lines form an **include guard**. The guard prevents the header's contents from being processed more than once in the same **translation unit**.
+
+A translation unit is the source file after preprocessing, including the contents of the headers it includes. Include guards help prevent repeated declarations within that translation unit.
+
+Give each guard macro a distinct name to avoid conflicts with other headers.
 
 ## The source: convert.c
 
@@ -59,7 +63,7 @@ double fahrenheit_to_celsius(double fahrenheit)
 }
 ```
 
-Including its own header lets the compiler check that the definitions match the declarations.
+Including its own header lets the compiler check that the function definitions match their declarations.
 
 ## The program: main.c
 
@@ -77,7 +81,7 @@ int main(void)
 }
 ```
 
-Use `< >` for standard headers and `" "` for your project's headers; the two forms search for files in different ways.
+Use `< >` for standard headers and `" "` for your project's headers. These forms use different header search rules.
 
 ## Compile and link
 
@@ -103,14 +107,14 @@ Expected output:
 25.0 Celsius = 77.0 Fahrenheit
 ```
 
-Clang compiles each `.c` file and links the results. Don't compile the header separately.
+Clang compiles each `.c` file and links the resulting object code into an executable. You do not compile the header separately.
 
 ## Common mistakes
 
 - Defining functions in a header, which can cause duplicate definitions when several source files include it.
 - Including a `.c` file instead of its header.
 - Forgetting the include guard.
-- Declaring a function but never defining it, which causes a linker error.
+- Declaring a function but never defining it, which can cause a linker error.
 - Leaving a source file out of the compile command.
 
 ## Exercises
@@ -118,7 +122,7 @@ Clang compiles each `.c` file and links the results. Don't compile the header se
 1. In a new folder, declare addition and subtraction functions in `math_utils.h`.
 2. Define them in `math_utils.c`, then call both from `main.c` and compile.
 3. Compile only `main.c` and explain the linker error.
-4. Add `enum { LIMIT = 10 };` inside the guard. Remove the guard lines, include the header twice, and read the error. Then restore the guard.
+4. Add `enum { LIMIT = 10 };` inside the guard. Remove the guard lines, include the header twice, and observe the compiler error. Then restore the guard.
 
 ## Knowledge Check
 
@@ -135,6 +139,4 @@ Clang compiles each `.c` file and links the results. Don't compile the header se
 
 ## Next Lesson
 
-[Arguments, input validation, and exit status](15-arguments-validation.md).
-
-Learn how to accept command-line arguments, validate input and report program outcomes through exit status.
+In the next lesson, you will explore **[Arguments, Input Validation, and Exit Status](15-arguments-validation.md)**. You will learn how to read command-line arguments, validate input, handle invalid values, and report program outcomes through exit statuses.

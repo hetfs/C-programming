@@ -98,7 +98,7 @@ Platform support is considered verified only after the relevant project builds a
 - [Best practices](best-practices/README.md)
 - [C language standards](best-practices/c-language-standards.md)
 - [Build system guide](best-practices/build-system.md)
-- [Third-party libraries and frameworks](docs/third-party-libraries-and-frameworks.md)
+- [Third-party libraries and frameworks](best-practices/third-party-libraries-and-frameworks.md)
 - [Advanced C reference](advanced-c-reference/index.md): supplementary systems programming and engineering topics. This reference is currently an outline.
 
 ## Open Course Decisions

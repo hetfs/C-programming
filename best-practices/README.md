@@ -14,14 +14,15 @@ recommended engineering practices, and conventions adopted by the course.
 Use the following guides as reference material throughout the course.
 
 | # | Guide | Main concepts |
-| - | ----- | ------------- |
-| 01 | [C Language Standards](c-language-standards.md) | ISO C standards, C17 baseline, C23, compiler support and extensions |
-| 02 | [Coding Style](coding-style.md) | Naming, formatting, comments, documentation and ClangFormat |
-| 03 | [Secure Coding](secure-coding.md) | Input validation, bounds checking, memory safety, error handling and undefined behavior |
-| 04 | [Sanitizer Support and Usage](sanitizers.md) | AddressSanitizer, UndefinedBehaviorSanitizer, compiler support and troubleshooting |
-| 05 | [Testing](testing.md) | Test design, boundary cases, integration testing, coverage and CTest |
-| 06 | [Portability](portability.md) | Standard compliance, platform differences, compiler behavior and dependencies |
-| 07 | [Build System](build-system.md) | CMake, Ninja, build targets, compiler options and automated testing |
+| --- | --- | --- |
+| 01 | [C Language Standards](c-language-standards.md) | ISO C standards, C17 baseline, C23, compiler support, and language extensions |
+| 02 | [Coding Style](coding-style.md) | Naming conventions, formatting, comments, documentation, and ClangFormat |
+| 03 | [Secure Coding](secure-coding.md) | Input validation, bounds checking, memory safety, error handling, and undefined behavior |
+| 04 | [Sanitizer Support and Usage](sanitizers.md) | AddressSanitizer, UndefinedBehaviorSanitizer, compiler support, and troubleshooting |
+| 05 | [Testing](testing.md) | Test design, boundary cases, unit testing, integration testing, coverage, and CTest |
+| 06 | [Portability](portability.md) | Standard compliance, compiler differences, platform assumptions, and portable code |
+| 07 | [Build System](build-system.md) | CMake, Ninja, build targets, compiler options, cross-platform builds, and automated testing |
+| 08 | [Third-Party Libraries and Frameworks](third-party-libraries-and-frameworks.md) | Library selection, linking, dependency management, licensing, security, and integration |
 
 ## Applying These Practices
 
@@ -43,10 +44,19 @@ studying pointers, dynamic memory, and file handling. Build-system
 practices become more relevant when projects introduce multiple source
 files, libraries, and automated tests.
 
-Use the guides together where their subjects overlap. For example,
-portability and language-standard compliance influence compiler
-configuration, while secure coding, sanitizers, and testing work together
-to improve program reliability.
+Use the guides together where their subjects overlap:
+
+- **C Language Standards and Portability:** Language-standard compliance
+  and compiler behavior influence how portable programs are written.
+- **Secure Coding and Sanitizers:** Defensive programming and runtime
+  analysis help identify memory errors and unsafe operations.
+- **Testing and Build System:** Automated builds and test execution help
+  verify program behavior consistently.
+- **Build System and Third-Party Dependencies:** Dependency discovery,
+  linking, and configuration are important when projects introduce
+  external libraries.
+- **Coding Style and Secure Coding:** Readable, consistent code makes
+  implementation review and defect detection easier.
 
 ## Scope and Maintenance
 

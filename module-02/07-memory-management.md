@@ -250,4 +250,4 @@ The safest approach is to stop using every pointer to an allocation before relea
 
 ## Next Lesson
 
-In the next lesson, you will explore **Debugging**. You will learn how to investigate program behavior, use breakpoints, step through execution, and inspect variables to locate defects.
+In the next lesson, you will explore **[Debugging](08-debugging.md)**. You will learn how to investigate program behavior, use breakpoints, step through execution, and inspect variables to locate defects.

@@ -1,6 +1,4 @@
-# Module 04 
-
-*Data Structures and Algorithms*
+# Data Structures and Algorithms
 
 Organize data. Analyze algorithms. Build efficient solutions.
 

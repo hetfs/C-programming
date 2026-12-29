@@ -1,6 +1,12 @@
-# Cross-platform C programming
+<div align="center">
 
-An HETFS technical education programme in portable C, from fundamentals to systems programming, with project-based, competency-based assessment.
+# Cross-platform C Programming
+
+**An HETFS technical education programme**
+
+</div>
+
+Learn portable C programming from fundamentals to systems programming through practical projects and competency-based assessment.
 
 Beginners are welcome. Engineering competence is the destination. See the [course goal](course-goal.md) for intended competencies.
 
@@ -72,6 +78,7 @@ Modules 01–04 target Linux, macOS and Windows. Support counts as verified only
 
 - [Best practices](best-practices/README.md)
 - [Third-party libraries and frameworks](docs/third-party-libraries-and-frameworks.md)
+- [Advanced C reference](advanced-c-reference/index.md): systems programming and engineering topics that supplement the core modules
 
 ## Unresolved
 

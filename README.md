@@ -1,16 +1,12 @@
 <div align="center">
-
+  
 ![HETFS Cross-platform C Programming](assets/c-programming-banner.png)
-
-</div>
-
-<div align="center">
 
 # Cross-platform C Programming
 
 **An HETFS technical education programme**
 
-</div>
+---
 
 Learn portable C programming from fundamentals to systems programming through practical projects and competency-based assessment.
 

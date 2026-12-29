@@ -1,5 +1,4 @@
-
-# 08: Debugging with LLDB
+# Debugging with LLDB
 
 Find a defect by watching the program run, not by guessing.
 

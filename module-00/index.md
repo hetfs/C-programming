@@ -1,41 +1,40 @@
-# History of C
+# Module 00: History of C
 
-Before writing C programs, it helps to understand how programming languages developed and why C became important. This unit explores the evolution of programming, the origins of C, and its influence on modern software development.
+Understand how programming languages developed and why C became important.
 
-## Learning objectives
+**Status:** Available
 
-By the end of this unit, you should be able to:
+## Prerequisites
 
-- Describe how early computers were programmed.
-- Distinguish machine language, assembly language, and higher-level languages.
-- Explain the relationship between BCPL, B, and C.
-- Describe how C contributed to Unix development.
-- Identify major C language standards.
-- Recognize where C is used today.
+No programming experience is required, and you don't need a compiler.
 
-## Learning path
+## Lessons
 
-Complete the lessons in order:
+Complete them in order.
 
-| Lesson | Topic | What you will learn |
-|---|---|---|
-| 01 | [Before C](./01-before-c.md) | How programming evolved before C. |
-| 02 | [Origins of C](./02-origins-of-c.md) | Why C was developed and who created it. |
-| 03 | [BCPL, B, and C](./03-bcpl-b-and-c.md) | How earlier languages influenced C. |
-| 04 | [C and Unix](./04-c-and-unix.md) | How C helped make Unix more portable. |
-| 05 | [Evolution and Standardization](./05-evolution-and-standards.md) | How C standards developed over time. |
-| 06 | [C Today](./06-c-today.md) | Where C is used in modern computing. |
+| #  | Lesson | Main concepts |
+| -- | ------ | ------------- |
+| 01 | [Before C](01-before-c.md) | Machine, assembly and early high-level languages |
+| 02 | [Origins of C](02-origins-of-c.md) | Dennis Ritchie, Bell Labs, design goals |
+| 03 | [BCPL, B and C](03-bcpl-b-and-c.md) | Language lineage and differences |
+| 04 | [C and Unix](04-c-and-unix.md) | Unix development and portability |
+| 05 | [Evolution and standardization](05-evolution-and-standards.md) | C standards and their improvements |
+| 06 | [C today](06-c-today.md) | Operating systems, embedded systems, tools |
 
-## How to study this unit
+## Learning outcomes
 
-Read each lesson in sequence. Focus on the key concepts, complete the knowledge checks, and try the practical activities.
+By the end of this unit, you will be able to:
 
-No previous programming experience is required. This unit builds historical context before you begin writing code.
+- Explain why programming moved from machine code to high-level languages.
+- Describe how BCPL and B led to C.
+- Explain how C made Unix more portable.
+- Identify the major C standards.
+- Explain why C remains relevant.
 
-## What comes next?
+## Completion
 
-After completing this unit, you will begin **Module 01: C Fundamentals**.
+Complete the knowledge checks and practical activities in all six lessons. You don't need to memorize every date. This introductory unit has no assessment project and is not one of the six core modules.
 
-You will learn how to approach programming problems, understand basic C syntax, write your first program, and compile and run it.
+## Next module
 
-The goal is to move from understanding C's history to using it to solve practical problems.
+In the next module, you will explore **[C fundamentals](../module-01/index.md)**. You will learn to solve problems, and to write, run and test your first C programs.

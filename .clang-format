@@ -14,12 +14,13 @@ ColumnLimit: 80
 
 # Braces
 BreakBeforeBraces: Linux
-InsertBraces: true
 
-# Short statements and functions
+# Short statements and blocks
+AllowShortBlocksOnASingleLine: Never
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
 
 # Pointer alignment
 PointerAlignment: Right
